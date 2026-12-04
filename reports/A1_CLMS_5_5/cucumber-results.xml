@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<testsuite failures="0" skipped="0" name="cucumber-js" time="3.9113175759999996" tests="7">
+  <testcase classname="CLMS Login Functionality Verification" name="Validate Username and Password fields are visible and editable" time="0.394510398">
+    <system-out><![CDATA[Given User opens the CLMS login application page..........................passed
+Then User verifies that the Username input field is visible and editabl...passed
+And User verifies that the Password input field is visible and editable...passed]]></system-out>
+  </testcase>
+  <testcase classname="CLMS Login Functionality Verification" name="Successful login with valid credentials (Positive Scenarios)" time="0.785860397">
+    <system-out><![CDATA[Given User opens the CLMS login application page..........................passed
+When User enters username "admin" and password "sa".......................passed
+And User clicks on the Login button.......................................passed
+Then User should be navigated to the main application dashboard...........passed]]></system-out>
+  </testcase>
+  <testcase classname="CLMS Login Functionality Verification" name="Successful login with valid credentials (Positive Scenarios) [1]" time="0.820993197">
+    <system-out><![CDATA[Given User opens the CLMS login application page..........................passed
+When User enters username "Green" and password "sa".......................passed
+And User clicks on the Login button.......................................passed
+Then User should be navigated to the main application dashboard...........passed]]></system-out>
+  </testcase>
+  <testcase classname="CLMS Login Functionality Verification" name="Successful login with valid credentials (Positive Scenarios) [2]" time="0.664478096">
+    <system-out><![CDATA[Given User opens the CLMS login application page..........................passed
+When User enters username "1003" and password "sa"........................passed
+And User clicks on the Login button.......................................passed
+Then User should be navigated to the main application dashboard...........passed]]></system-out>
+  </testcase>
+  <testcase classname="CLMS Login Functionality Verification" name="Unsuccessful login with invalid credentials (Negative Scenarios)" time="0.43605479500000005">
+    <system-out><![CDATA[Given User opens the CLMS login application page..........................passed
+When User enters username "admin" and password "wrong_sa".................passed
+And User clicks on the Login button.......................................passed
+Then User should see an appropriate authentication error message..........passed]]></system-out>
+  </testcase>
+  <testcase classname="CLMS Login Functionality Verification" name="Unsuccessful login with invalid credentials (Negative Scenarios) [1]" time="0.398471596">
+    <system-out><![CDATA[Given User opens the CLMS login application page..........................passed
+When User enters username "Invalid" and password "sa".....................passed
+And User clicks on the Login button.......................................passed
+Then User should see an appropriate authentication error message..........passed]]></system-out>
+  </testcase>
+  <testcase classname="CLMS Login Functionality Verification" name="Unsuccessful login with invalid credentials (Negative Scenarios) [2]" time="0.410949097">
+    <system-out><![CDATA[Given User opens the CLMS login application page..........................passed
+When User enters username "" and password ""..............................passed
+And User clicks on the Login button.......................................passed
+Then User should see an appropriate authentication error message..........passed]]></system-out>
+  </testcase>
+</testsuite>

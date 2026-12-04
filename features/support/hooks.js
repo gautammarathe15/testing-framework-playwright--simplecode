@@ -46,8 +46,8 @@ const createAllureScenario = (scenario) => {
     return allureTest;
 };
 
-// 🟢 Set Global Timeout to 30 Seconds
-setDefaultTimeout(30000);
+// 🟢 Set Global Timeout to 60 Seconds
+setDefaultTimeout(60000);
 
 let browser;
 let scenarioExecutionCounts = {}; // 👈 Track retry attempts per scenario

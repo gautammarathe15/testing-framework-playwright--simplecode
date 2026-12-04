@@ -6,7 +6,7 @@ Feature: Contractor Employee Deployment Details Validation and Update
     And User clicks on the Login button
     And User clicks on the Contractor Employee menu option
 
-  @deployment_cancel_validation
+  @deployment_cancel_validation @B1
   Scenario Outline: Validate Deployment details, modify fields, click Cancel, and verify original details persist
     # 1. Create Employee
     When User clicks on the Create button
@@ -37,7 +37,7 @@ Feature: Contractor Employee Deployment Details Validation and Update
       | FirstName | LastName | Gender | DOB         | ContractFrom | ContractPeriodDays | Subsidiary     | Division | Department | Category       | Grade | Designation | Location | Skill        | Contractor |
       | Popat     | Yamgekar | M      | 18-May-1993 | 27-Aug-2025  | 301                | A.k enterprise | Sales    | Software   | Staff Employee | B     | Jr Engineer | Pune     | Semi-Skilled | GG ROOT    |
 
-  @update @deployment_update_validation
+  @update @deployment_update_validation @B1
   Scenario Outline: Validate Deployment details, modify fields, click Update, and verify changes persist
     # 1. Create Employee First
     When User clicks on the Create button

@@ -1,0 +1,10 @@
+[      33ms] [LOG] window.sharedVariables.baseUrl /CLMS_5_6/ @ http://localhost/CLMS_5_6/app/Employee/Index:588
+[      33ms] [LOG] window.sharedVariables.appBaseUrl /CLMS_5_6/app @ http://localhost/CLMS_5_6/app/Employee/Index:589
+[      33ms] [LOG] window.sharedVariables.sessionID app @ http://localhost/CLMS_5_6/app/Employee/Index:590
+[      33ms] [LOG] window.sharedVariables.userId 1 @ http://localhost/CLMS_5_6/app/Employee/Index:591
+[      33ms] [LOG] window.sharedVariables.employeeId  @ http://localhost/CLMS_5_6/app/Employee/Index:592
+[   27699ms] [LOG] window.sharedVariables.baseUrl /CLMS_5_6/ @ http://localhost/CLMS_5_6/app/Dashboard/Index:860
+[   27699ms] [LOG] window.sharedVariables.appBaseUrl /CLMS_5_6/app @ http://localhost/CLMS_5_6/app/Dashboard/Index:861
+[   27699ms] [LOG] window.sharedVariables.sessionID app @ http://localhost/CLMS_5_6/app/Dashboard/Index:862
+[   27699ms] [LOG] window.sharedVariables.userId 1 @ http://localhost/CLMS_5_6/app/Dashboard/Index:863
+[   27699ms] [LOG] window.sharedVariables.employeeId  @ http://localhost/CLMS_5_6/app/Dashboard/Index:864

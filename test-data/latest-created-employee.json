@@ -1,0 +1,17 @@
+{
+  "clms56": {
+    "identityNumber": "396357708315",
+    "environment": "clms56",
+    "timestamp": "2026-12-04T04:15:08.335Z"
+  },
+  "latest": {
+    "identityNumber": "396362964749",
+    "environment": "clms55",
+    "timestamp": "2026-12-04T05:42:44.774Z"
+  },
+  "clms55": {
+    "identityNumber": "396362964749",
+    "environment": "clms55",
+    "timestamp": "2026-12-04T05:42:44.774Z"
+  }
+}

@@ -1,10 +1,117 @@
 import { When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
 import { ContractorEmployeeCardPage } from '../../pages/card.js';
+import { getLatestCreatedEmployee, persistLatestCreatedEmployee } from '../../utilities/latestCreatedEmployee.js';
+import { ContractorEmployeePage } from '../../pages/mastermodule/contractorEmployee.js';
+
+let cardModuleIdentityNumber = '';
 
 function getCardPage(page) {
     return new ContractorEmployeeCardPage(page);
 }
+
+function getStoredCardIdentityNumber(world) {
+    const identityNumber = String(cardModuleIdentityNumber ||
+        world.cardModuleIdentityNumber ||
+        world.createdIdentityNumber ||
+        world.createdAadhaar ||
+        world.generatedAadhaar ||
+        world.aadhaarNumber || '').trim();
+
+    if (!identityNumber) {
+        throw new Error('Dynamic employee identity number is missing. Scenario 1 must create and store it before card search scenarios.');
+    }
+
+    return identityNumber;
+}
+
+When('User stores the dynamically created identity number for card scenarios', async function () {
+    const identityNumber = String(this.createdIdentityNumber || this.createdAadhaar || this.generatedAadhaar || this.aadhaarNumber || '').trim();
+    if (!identityNumber) {
+        throw new Error('Scenario 1 generated no dynamic identity number to store.');
+    }
+
+    cardModuleIdentityNumber = identityNumber;
+    this.cardModuleIdentityNumber = identityNumber;
+    this.createdIdentityNumber = identityNumber;
+    const environment = String(this.page.url() || '').includes('CLMS_5_6') || process.env.CLMS_ENV === 'clms56' ? 'clms56' : 'clms55';
+    persistLatestCreatedEmployee(identityNumber, environment);
+    this.latestPersistedEmployee = identityNumber;
+    console.log(`✅ Card module stored dynamic employee identity number: ${identityNumber} (${environment})`);
+});
+
+When('User searches for the dynamically created employee identity number', { timeout: 60000 }, async function () {
+    const identityNumber = getStoredCardIdentityNumber(this);
+    let configuredUrl = '';
+    try {
+        configuredUrl = require('../../utilities/environmentConfig').resolveAppUrl();
+    } catch (error) {
+        configuredUrl = '';
+    }
+
+    const isCLMS56 = String(process.env.CLMS_ENV || '').toLowerCase() === 'clms56'
+        || (!process.env.CLMS_ENV && /(?:CLMS_5_6|\/CLMS_5_6\/app)/i.test(`${this.page.url() || ''} ${configuredUrl}`));
+
+    if (!isCLMS56) {
+        const masterPage = new ContractorEmployeePage(this.page);
+        try {
+            await masterPage.searchByAadhaarNumber(identityNumber);
+        } catch (error) {
+            await getCardPage(this.page).searchEmployee(identityNumber);
+        }
+        return;
+    }
+
+    await this.page.waitForLoadState('domcontentloaded').catch(() => {});
+
+    const aadhaarHeader = this.page.locator('th').filter({ hasText: /Aadhaar Card No|Aadhar Card No|Aadhaar|Aadhar/i }).first();
+    await aadhaarHeader.waitFor({ state: 'attached', timeout: 5000 }).catch(() => {});
+
+    const searchIcon = aadhaarHeader.locator('img.headerSearchIcon').first();
+    if (await searchIcon.isVisible({ timeout: 1500 }).catch(() => false)) {
+        await searchIcon.click({ force: true }).catch(() => {});
+    }
+
+    const searchInput = this.page.locator('#hsAadharCardNo').first();
+    await searchInput.evaluate((el) => {
+        el.classList.remove('hsHide', 'hidden', 'd-none');
+        el.removeAttribute('hidden');
+        el.style.setProperty('display', 'inline-block', 'important');
+        el.style.setProperty('visibility', 'visible', 'important');
+        el.style.setProperty('width', '150px', 'important');
+        el.style.setProperty('opacity', '1', 'important');
+        if (el.parentElement) el.parentElement.classList.remove('hsHide', 'hidden', 'd-none');
+    });
+
+    await searchInput.fill(identityNumber.slice(-4));
+    await searchInput.dispatchEvent('input');
+    await searchInput.dispatchEvent('keyup', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13 });
+
+    const searchButton = aadhaarHeader.locator('button.hsButton, button[name="AadharCardNo"]').first();
+    if (await searchButton.isVisible({ timeout: 1000 }).catch(() => false)) {
+        await searchButton.click({ force: true }).catch(() => {});
+    } else {
+        await searchInput.press('Enter').catch(() => {});
+    }
+
+    await this.page.waitForTimeout(2500);
+
+    const matchedRow = this.page.locator('table tbody tr').filter({ hasText: identityNumber.slice(-4) }).first();
+    if (await matchedRow.isVisible({ timeout: 5000 }).catch(() => false)) {
+        return;
+    }
+
+    const visibleRows = this.page.locator('table tbody tr:visible');
+    if (await visibleRows.count() < 1) {
+        throw new Error(`CLMS 5.6 Aadhaar grid search returned no rows for ${identityNumber.slice(-4)}.`);
+    }
+});
+
+When('User selects the matching employee row from the grid', async function () {
+    const identityNumber = getStoredCardIdentityNumber(this);
+    const cardPage = getCardPage(this.page);
+    await cardPage.selectMatchingEmployeeRow(identityNumber);
+});
 
 When('User enters {string} in search filter for Aadhaar or employee details', async function (searchTerm) {
     const cardPage = getCardPage(this.page);
@@ -18,11 +125,26 @@ When('User enters {string} in search filter for Aadhaar or employee details', as
     const targetUrl = `${this.page.url() || ''} ${configuredUrl}`;
     const isCLMS56 = /(?:CLMS_5_6|\/CLMS_5_6\/app)/i.test(targetUrl);
 
-    // 5.5 keeps 3950695 exactly; 5.6 resolves the first existing grid employee dynamically.
-    await cardPage.searchEmployee(isCLMS56 ? '' : searchTerm);
+    if (isCLMS56) {
+        const featureValue = String(searchTerm || '').trim();
+        const persisted = getLatestCreatedEmployee('clms56');
+        const dynamicValue = String(persisted?.identityNumber || featureValue ||
+            this.createdAadhaar || this.generatedAadhaar || this.aadhaarNumber ||
+            this.createdIdentityNumber || this.identityNumber || this.createdAadhar ||
+            process.env.CLMS56_LATEST_AADHAAR || process.env.LATEST_AADHAAR || ''
+        ).trim();
+        this.featureEmployeeSearchValue = featureValue;
+        await cardPage.searchEmployee(dynamicValue);
+        return;
+    }
+
+    const persisted = getLatestCreatedEmployee('clms55');
+    const resolvedFor55 = String(persisted?.identityNumber || searchTerm || '').trim();
+    await cardPage.searchEmployee(resolvedFor55);
 });
 
 When('User selects the 1st entry from the employee grid', async function () {
+    const cardPage = getCardPage(this.page);
     let configuredUrl = '';
     try {
         configuredUrl = require('../../utilities/environmentConfig').resolveAppUrl();
@@ -33,26 +155,47 @@ When('User selects the 1st entry from the employee grid', async function () {
     const targetUrl = `${this.page.url() || ''} ${configuredUrl}`;
     const isCLMS56 = /(?:CLMS_5_6|\/CLMS_5_6\/app)/i.test(targetUrl);
 
-    const employeeRows = this.page.locator('table tbody tr');
-    await employeeRows.first().waitFor({ state: 'visible', timeout: 20000 });
-
     if (isCLMS56) {
-        const rowCount = await employeeRows.count();
-        if (rowCount < 1) {
-            throw new Error('CLMS 5.6 Card existing-employee lookup returned no rows.');
+        const editFormVisible = await this.page.locator(
+            '#Employee_FName, input[name*="FName"], input[name*="FirstName"]'
+        ).first().isVisible().catch(() => false);
+        if (editFormVisible) {
+            console.log('ℹ️ CLMS 5.6 employee edit form is already open; skipping redundant grid row selection.');
+            return;
         }
 
-        const firstRowEditIcon = employeeRows.first().locator(
-            'a.fa-pencil, a[title="Edit"], .btn-edit, a[href*="Edit"], .fa-edit, button:has-text("Edit")'
-        ).first();
-        await firstRowEditIcon.waitFor({ state: 'visible', timeout: 15000 });
-        await firstRowEditIcon.click({ force: true });
-        await this.page.waitForTimeout(2000);
-        console.log(`✅ CLMS 5.6 selected the first existing employee row (${rowCount} visible row(s)).`);
+        const persisted = getLatestCreatedEmployee('clms56');
+        const identityNumber = String(persisted?.identityNumber || this.featureEmployeeSearchValue ||
+            this.createdAadhaar || this.generatedAadhaar || this.aadhaarNumber ||
+            this.createdIdentityNumber || this.identityNumber || this.createdAadhar ||
+            process.env.CLMS56_LATEST_AADHAAR || process.env.LATEST_AADHAAR || '').trim();
+
+        await cardPage.selectMatchingEmployeeRow(identityNumber);
         return;
     }
 
-    // Existing CLMS 5.5 behavior remains unchanged.
+    const persisted = getLatestCreatedEmployee('clms55');
+    const persistedIdentity = String(persisted?.identityNumber || '').trim();
+
+    // CLMS 5.5 can already have opened the edit form after the preceding Edit step.
+    // In that case, no employee-grid row is present and this step should be a no-op.
+    const editFormVisible = await this.page.locator(
+        '#Employee_FName, input[name*="FName"], input[name*="FirstName"]'
+    ).first().isVisible().catch(() => false);
+    if (editFormVisible) {
+        console.log('ℹ️ Employee edit form is already open; skipping redundant grid row selection.');
+        return;
+    }
+
+    if (persistedIdentity) {
+        await cardPage.selectMatchingEmployeeRow(persistedIdentity);
+        return;
+    }
+
+    // CLMS 5.5 fallback for contexts that do not persist an identity number.
+    // Only reached while the employee grid is still visible.
+    const employeeRows = this.page.locator('table tbody tr');
+    await employeeRows.first().waitFor({ state: 'visible', timeout: 20000 });
     const firstRowEditIcon = employeeRows.first().locator('a.fa-pencil, a[title="Edit"], .btn-edit, a[href*="Edit"], .fa-edit').first();
     await firstRowEditIcon.waitFor({ state: 'visible', timeout: 15000 });
     await firstRowEditIcon.click();
@@ -93,7 +236,7 @@ Then('User verifies "Save" and "Cancel" buttons are visible', async function () 
 
 When('User enters dynamic card number based on Aadhaar', async function () {
     const cardPage = getCardPage(this.page);
-    const identifier = this.generatedAadhaar || "0001"; 
+    const identifier = getStoredCardIdentityNumber(this);
     this.generatedCardNumber = await cardPage.enterDynamicCardNumber(identifier);
 });
 

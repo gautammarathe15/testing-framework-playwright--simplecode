@@ -1,0 +1,5 @@
+[      32ms] [LOG] window.sharedVariables.baseUrl /CLMS_5_6/ @ http://localhost/CLMS_5_6/app/Employee/Index:588
+[      32ms] [LOG] window.sharedVariables.appBaseUrl /CLMS_5_6/app @ http://localhost/CLMS_5_6/app/Employee/Index:589
+[      32ms] [LOG] window.sharedVariables.sessionID app @ http://localhost/CLMS_5_6/app/Employee/Index:590
+[      32ms] [LOG] window.sharedVariables.userId 1 @ http://localhost/CLMS_5_6/app/Employee/Index:591
+[      32ms] [LOG] window.sharedVariables.employeeId  @ http://localhost/CLMS_5_6/app/Employee/Index:592

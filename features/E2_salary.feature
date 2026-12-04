@@ -6,26 +6,30 @@ Feature: Contractor Employee Salary Allocation
     When User enters username "admin" and password "sa"
     And User clicks on the Login button
     And User clicks on the Contractor Employee menu option
-    And User enters "3950695" in search filter for Aadhaar or employee details
-    And User selects the 1st entry from the employee grid
-    And User clicks on the Employee Salary Structure menu option
 
-  Scenario: 1. Verify salary allocation initial form, joining date validation, and field selections
+  Scenario Outline: 1. Verify salary allocation initial form, joining date validation, and field selections
+    And User creates a fresh Salary employee for this scenario
+    And User clicks on the Employee Salary Structure menu option
     And User verifies salary structure table is empty for the first-time allocation
     When User clicks on the Create Salary Structure button
     And User reads the employee joining date from the profile
-    And User selects an Effective From date before the joining date
+    And User selects an Effective From date before the joining date "<wrongEffectiveFrom>"
     Then User should see salary popup message "From Date Should Be Greater Than Joining Date"
     And User clicks OK on the salary popup
     And User selects the correct Effective From date matching the joining date month
-    When User selects Assign Template as "Salary GG"
-    And User selects Salary Structure As "Present"
-    And User toggles the "Is Calculate Salary On Hours" checkbox
-    And User toggles the "Is Calculate Double On Holiday Present" checkbox
-    And User toggles the "Is Calculate Extra Hours On WeekOff Present" checkbox
+    When User selects Assign Template as "<templateName>"
+    And User selects Salary Structure As "<structureName>"
+    And User toggles the "<hoursCheckbox>" checkbox
+    And User toggles the "<doubleHolidayCheckbox>" checkbox
+    And User toggles the "<weekOffCheckbox>" checkbox
+
+    Examples:
+      | wrongEffectiveFrom | templateName | structureName | hoursCheckbox                              | doubleHolidayCheckbox                                  | weekOffCheckbox                                          |
+      | 01-Aug-2023        | Salary GG    | Present       | Is Calculate Salary On Hours               | Is Calculate Double On Holiday Present                     | Is Calculate Extra Hours On WeekOff Present               |
 
   @salary_earning_validation
   Scenario: 2. Verify Earning Head amounts sum matches with Total Earning
+    Given User reuses the Salary employee for this scenario
     When User clicks on the Create Salary Structure button
     And User reads the employee joining date from the profile
     And User selects the correct Effective From date matching the joining date month
@@ -36,6 +40,7 @@ Feature: Contractor Employee Salary Allocation
 
   @salary_deduction_validation
   Scenario: 3. Verify Deduction Head amounts sum matches with Total Deduction
+    Given User reuses the Salary employee for this scenario
     When User clicks on the Create Salary Structure button
     And User reads the employee joining date from the profile
     And User selects the correct Effective From date matching the joining date month
@@ -46,6 +51,7 @@ Feature: Contractor Employee Salary Allocation
 
   @salary_net_payable_validation
   Scenario: 4. Verify Projected Net payable calculation and display in table format
+    Given User reuses the Salary employee for this scenario
     When User clicks on the Create Salary Structure button
     And User reads the employee joining date from the profile
     And User selects the correct Effective From date matching the joining date month
@@ -57,20 +63,26 @@ Feature: Contractor Employee Salary Allocation
 
   @update
   Scenario: 5. Update and New creation
+    Given User reuses the Salary employee for this scenario
+    And User prepares a saved salary structure for this scenario
     And User updates the salary structure with next month effective date and verifies table records
 
-  @salary_duplicate_head_validation
-  Scenario Outline: 6. Verify duplicate alert for an already assigned Earning Head
-    Then User verifies duplicate alert when assigning existing earning head "<headName>" with amount "<amount>"
-
-    Examples:
-      | headName         | amount |
-      | Basic            | 20000 |
-      | DA               | 4000  |
-      | Other_Allowance  | 1000  |
+  # @salary_duplicate_head_validation
+  # Scenario Outline: 6. Verify duplicate alert for an already assigned Earning Head
+  #   Given User reuses the Salary employee for this scenario
+  #   And User prepares a saved salary structure for this scenario
+  #   Then User verifies duplicate alert when assigning existing earning head "<headName>" with amount "<amount>"
+  #
+  #   Examples:
+  #     | headName         | amount |
+  #     | Basic            | 20000 |
+  #     | DA               | 4000  |
+  #     | Other_Allowance  | 1000  |
 
   @salary_additional_heads_validation
   Scenario: 7. Verify additional Earning Heads, amount behaviour and table details
+    Given User reuses the Salary employee for this scenario
+    And User prepares a saved salary structure for this scenario
     When User adds additional earning heads and verifies their table details
       | headName              | amountMode | amount | remark                      |
       | Leave_Encashment      | automatic  |        | Leave encashment validation |

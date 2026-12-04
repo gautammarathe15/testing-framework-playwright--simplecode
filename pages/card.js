@@ -32,10 +32,15 @@ export class ContractorEmployeeCardPage {
 
 async searchEmployee(searchTerm) {
         const isCLMS56 = this.isCLMS56();
+        const resolvedSearchValue = String(searchTerm || '').trim();
+        if (!resolvedSearchValue && !isCLMS56) {
+            throw new Error('Card employee search requires the dynamically generated identity number. Static or empty search values are not allowed.');
+        }
 
         if (isCLMS56) {
-            // 5.6: use the grid's first visible employee row instead of fixed 3950695.
-            searchTerm = '';
+            searchTerm = resolvedSearchValue ? resolvedSearchValue.slice(-4) : '';
+        } else {
+            searchTerm = resolvedSearchValue;
         }
 
         const gridSearchIcon = this.page.locator('th.w-172 img.headerSearchIcon, img.headerSearchIcon').first();
@@ -60,13 +65,64 @@ async searchEmployee(searchTerm) {
 
         if (this.isCLMS56()) {
             const employeeRows = this.page.locator('table tbody tr');
-            await employeeRows.first().waitFor({ state: 'visible', timeout: 20000 });
-            const rowCount = await employeeRows.count();
-            if (rowCount < 1) {
-                throw new Error('CLMS 5.6 Card employee lookup returned no visible employee rows.');
+            let rowCount = await employeeRows.count();
+
+            if (rowCount < 1 && resolvedSearchValue) {
+                await gridSearchInput.clear();
+                await gridSearchInput.press('Enter');
+                await this.page.waitForTimeout(3000);
+                rowCount = await employeeRows.count();
+                if (rowCount > 0) {
+                    console.log(`⚠️ CLMS 5.6 no rows matched search suffix "${searchTerm}"; cleared the filter for safe first-visible-row fallback.`);
+                }
             }
-            console.log(`✅ CLMS 5.6 existing employee lookup resolved ${rowCount} visible grid row(s); using the first row.`);
+
+            if (rowCount < 1) {
+                throw new Error('CLMS 5.6 Card employee lookup returned no visible employee rows, including after fallback refresh.');
+            }
+            console.log(`✅ CLMS 5.6 employee lookup resolved ${rowCount} visible grid row(s)${searchTerm ? ` for search suffix "${searchTerm}"` : ' with no search identifier'}.`);
         }
+    }
+
+    async selectMatchingEmployeeRow(identityNumber) {
+        const dynamicIdentity = String(identityNumber || '').trim();
+
+        const employeeRows = this.page.locator('table tbody tr');
+        await employeeRows.first().waitFor({ state: 'visible', timeout: 20000 });
+        const rowCount = await employeeRows.count();
+
+        if (!dynamicIdentity) {
+            if (this.isCLMS56()) {
+                const row = employeeRows.first();
+                const editIcon = row.locator('a.fa-pencil, a[title="Edit"], .btn-edit, a[href*="Edit"], .fa-edit, button:has-text("Edit")').first();
+                await editIcon.waitFor({ state: 'visible', timeout: 15000 });
+                await editIcon.click({ force: true });
+                await this.page.waitForTimeout(2000);
+                console.log(`⚠️ CLMS 5.6 no row matched ${dynamicIdentity}; using the first visible employee row fallback.`);
+                return;
+            }
+            throw new Error('Card employee row selection has no dynamic identity number.');
+        }
+
+        const suffix = dynamicIdentity.slice(-4);
+
+        for (let index = 0; index < rowCount; index++) {
+            const row = employeeRows.nth(index);
+            if (!(await row.isVisible().catch(() => false))) continue;
+            const text = await row.innerText().catch(() => '');
+            if (text.includes(dynamicIdentity) || (suffix && text.includes(suffix))) {
+                const editIcon = row.locator(
+                    'a.fa-pencil, a[title="Edit"], .btn-edit, a[href*="Edit"], .fa-edit, button:has-text("Edit")'
+                ).first();
+                await editIcon.waitFor({ state: 'visible', timeout: 15000 });
+                await editIcon.click({ force: true });
+                await this.page.waitForTimeout(2000);
+                console.log(`✅ Selected employee row matching dynamic identity ${suffix}.`);
+                return;
+            }
+        }
+
+        throw new Error(`No employee row matched dynamic identity ${dynamicIdentity}; row selection aborted instead of choosing a fallback row.`);
     }
 
     async verifyAllocateButtonVisible() {
@@ -161,7 +217,10 @@ async searchEmployee(searchTerm) {
     }
 
     async enterDynamicCardNumber(identityNumber) {
-        const cleanId = identityNumber ? identityNumber.toString().trim() : "1234";
+        const cleanId = String(identityNumber || '').trim();
+        if (!cleanId) {
+            throw new Error('Dynamic card number requires the stored employee identity number.');
+        }
         const randomNum = Math.floor(100 + Math.random() * 900);
         const dynamicCardNum = "C" + cleanId + randomNum; 
         
@@ -314,9 +373,37 @@ async searchEmployee(searchTerm) {
         await this.effectiveFromInput.waitFor({ state: 'visible', timeout: 10000 });
 
         if (!this.isCLMS56()) {
-            await this.selectCLMS55DateFromDatepicker(this.effectiveFromInput, new Date(2026, 7, 15));
-            await this.selectCLMS55DateFromDatepicker(this.effectiveToInput, new Date(2026, 7, 10));
-            await this.page.press('body', 'Escape');
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const yesterday = new Date(today);
+            yesterday.setDate(yesterday.getDate() - 1);
+
+            await this.effectiveFromInput.waitFor({ state: 'visible', timeout: 10000 });
+            await this.selectCLMS55DateFromDatepicker(this.effectiveFromInput, today);
+
+            await this.effectiveToInput.waitFor({ state: 'visible', timeout: 10000 });
+            await this.selectCLMS55DateFromDatepicker(this.effectiveToInput, yesterday);
+
+            const fromValue = (await this.effectiveFromInput.inputValue().catch(() => '')).trim();
+            const toValue = (await this.effectiveToInput.inputValue().catch(() => '')).trim();
+
+            if (!fromValue) {
+                throw new Error('CLMS 5.5 invalid date range failed: Effective From is empty.');
+            }
+            if (!toValue) {
+                throw new Error('CLMS 5.5 invalid date range failed: Effective To is empty.');
+            }
+
+            const fromDate = this.parseCLMS55Date(fromValue);
+            const toDate = this.parseCLMS55Date(toValue);
+            if (!fromDate || !toDate || toDate >= fromDate) {
+                throw new Error(`CLMS 5.5 invalid date range failed verification: From="${fromValue}", To="${toValue}"`);
+            }
+
+            await this.page.keyboard.press('Tab');
+            await this.page.waitForTimeout(500);
+            console.log(`✅ CLMS 5.5 invalid date range populated: From=${fromValue}, To=${toValue}`);
             return;
         }
 

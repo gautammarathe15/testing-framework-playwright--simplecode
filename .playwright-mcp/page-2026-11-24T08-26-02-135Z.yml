@@ -1,0 +1,35 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - generic [ref=f3e10]:
+        - generic [ref=f3e12]:
+          - paragraph [ref=f3e14]: Welcome admin
+          - generic [ref=f3e17] [cursor=pointer]:
+            - img "Avatar" [ref=f3e19]
+            - text:   
+        - link [ref=f3e22] [cursor=pointer]:
+          - /url: /CLMS_5_6/app/Dashboard/Index
+      - navigation [ref=f3e25]:
+        - generic [ref=f3e27]:
+          - button "ToggleNavigation" [ref=f3e28] [cursor=pointer]
+          - text: 
+  - generic [ref=f3e30]:
+    - list [ref=f3e31] [cursor=pointer]:
+      - listitem [ref=f3e32]
+      - listitem [ref=f3e33]
+      - listitem [ref=f3e34]
+    - heading "Contractor Employee" [level=2] [ref=f3e39]
+  - contentinfo:
+    - generic [ref=f3e42]:
+      - generic [ref=f3e44]:
+        - generic [ref=f3e45]: CLMS ver 5.6.0.39
+        - generic [ref=f3e46]:
+          - link [ref=f3e47] [cursor=pointer]:
+            - /url: https://emsphere.freshdesk.com/support/login
+          - link "Help Desk" [ref=f3e49] [cursor=pointer]:
+            - /url: https://emsphere.freshdesk.com/support/login
+      - generic [ref=f3e52]:
+        - text: Copyright © 2026.
+        - link "emSphere Technologies Pvt. Ltd." [ref=f3e53] [cursor=pointer]:
+          - /url: https://www.emsphere.com/
+        - text: All rights reserved

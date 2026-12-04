@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<testsuite failures="0" skipped="0" name="cucumber-js" time="20.959187377999996" tests="1">
+  <testcase classname="Employee Disciplinary Action Module Automation" name="4. Verify successful update of Employee Disciplinary Action" time="20.959187377999996">
+    <system-out><![CDATA[Given User opens the CLMS login application page..........................passed
+When User enters username "admin" and password "sa".......................passed
+And User clicks on the Login button.......................................passed
+And User clicks on the Contractor Employee menu option....................passed
+When User clicks on the Create button.....................................passed
+And User verifies Aadhaar Card input field is visible.....................passed
+And User enters dynamic valid Aadhaar number..............................passed
+And User stores the dynamically created identity number for card scenar...passed
+And User clicks on the Verify link if visible.............................passed
+And User should see Submit and Skip Verification options and click Skip...passed
+And User fills mandatory Personal details with First Name "Siddhi", Las...passed
+And User fills Contract Period details with Contract From "16-Aug-2025"...passed
+And User fills all mandatory Deployment details with Subsidiary "A.k en...passed
+And User verifies default Status is "Active"..............................passed
+And User clicks on the Save button........................................passed
+And User clicks on OK button on success popup.............................passed
+When User searches created employee status in grid by identity number.....passed
+And User clicks on Edit icon for the created employee.....................passed
+And User selects the 1st entry from the employee grid.....................passed
+And User clicks on the Disciplinary Action menu option....................passed
+When User checks and clicks on the Create Disciplinary Action button......passed
+And User selects the 1st date of current month in Action Taken On Date....passed
+And User selects Reason as Disciplinary Action from dropdown..............passed
+And User selects current date in Issue Reported Date......................passed
+And User enters Issue as "Tested Automation Testing"......................passed
+And User enters Action Taken as "Automation Tester".......................passed
+And User uploads the disciplinary action document.........................passed
+And User completes all visible mandatory disciplinary update fields and...passed
+And User clicks on OK button on the disciplinary success popup with mes...passed
+When User clicks on the edit pencil icon of the first disciplinary reco...passed
+And User clears Action Taken On Date and selects today's date.............passed
+Then User validates that Update button is visible.........................passed
+When User clicks on the Update button for disciplinary action.............passed
+And User clicks on OK button on the disciplinary update popup with mess...passed
+Then User should see the updated disciplinary action details in the tab...passed]]></system-out>
+  </testcase>
+</testsuite>

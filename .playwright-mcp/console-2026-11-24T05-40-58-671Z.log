@@ -1,0 +1,6 @@
+[     178ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost/CLMS_5_6/images/ClientLogo.jpg:1
+[     197ms] [LOG] window.sharedVariables.baseUrl /CLMS_5_6/ @ http://localhost/CLMS_5_6/app:386
+[     197ms] [LOG] window.sharedVariables.appBaseUrl /CLMS_5_6/app @ http://localhost/CLMS_5_6/app:387
+[     197ms] [LOG] window.sharedVariables.employeeProofsUrl /CLMS_5_6/Docs/app/CWContractorEmployeeProofs/ @ http://localhost/CLMS_5_6/app:388
+[     197ms] [LOG] window.sharedVariables.sessionID  @ http://localhost/CLMS_5_6/app:389
+[     236ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost/favicon.ico:1

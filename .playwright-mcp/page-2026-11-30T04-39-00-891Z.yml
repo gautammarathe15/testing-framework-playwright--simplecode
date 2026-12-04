@@ -1,0 +1,192 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - generic [ref=f1e10]:
+        - generic [ref=f1e12]:
+          - paragraph [ref=f1e14]: Welcome admin
+          - generic [ref=f1e17] [cursor=pointer]:
+            - img "Avatar" [ref=f1e19]
+            - text:   
+        - link [ref=f1e22] [cursor=pointer]:
+          - /url: /CLMS_5_6/app/Dashboard/Index
+      - navigation [ref=f1e25]:
+        - list [ref=f1e29]:
+          - listitem [ref=f1e30]:
+            - link "Dashboard" [ref=f1e31] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/Dashboard/Index
+          - listitem [ref=f1e32]:
+            - link "Masters" [ref=f1e33] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=f1e35]:
+            - link "Application" [ref=f1e36] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=f1e38]:
+            - link "Administration" [ref=f1e39] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=f1e41]:
+            - link "Configuration" [ref=f1e42] [cursor=pointer]:
+              - /url: "#"
+          - listitem [ref=f1e44]:
+            - link "Reports" [ref=f1e45] [cursor=pointer]:
+              - /url: "#"
+          - generic [ref=f1e48]:
+            - textbox "Search for menu items..." [ref=f1e49]
+            - generic [ref=f1e50] [cursor=pointer]: 
+  - generic [ref=f1e51]:
+    - list [ref=f1e52] [cursor=pointer]:
+      - listitem [ref=f1e53]
+      - listitem [ref=f1e54]
+      - listitem [ref=f1e55]
+    - generic [ref=f1e57]:
+      - tablist [ref=f1e58]:
+        - tab " My Dashboard" [selected] [ref=f1e59] [cursor=pointer]:
+          - generic [ref=f1e60]: 
+          - text: My Dashboard
+        - tab "  Live Dashboard" [ref=f1e61] [cursor=pointer]:
+          - generic [ref=f1e62]:
+            - generic [ref=f1e63]: 
+            - generic [ref=f1e64]: 
+          - text: Live Dashboard
+        - tab "Attendance" [ref=f1e65] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f1e66]: 
+          - text: Attendance
+        - text: 
+        - tab "  Admin Dashboard" [ref=f1e67] [cursor=pointer]:
+          - generic [ref=f1e68]:
+            - generic [ref=f1e69]: 
+            - generic [ref=f1e70]: 
+          - text: Admin Dashboard
+        - text:  
+      - tabpanel [ref=f1e72]:
+        - generic [ref=f1e75]:
+          - generic [ref=f1e76]: Employee
+          - generic [ref=f1e79]:
+            - link " Contractor Employee" [ref=f1e81] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/Employee/Index
+              - generic [ref=f1e82]:
+                - generic [ref=f1e83]: 
+                - generic [ref=f1e84]: Contractor Employee
+            - link " Company Employee" [ref=f1e86] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/Employee/IndexPEMP
+              - generic [ref=f1e87]:
+                - generic [ref=f1e88]: 
+                - generic [ref=f1e89]: Company Employee
+          - generic [ref=f1e90]: Application
+          - generic [ref=f1e93]:
+            - link " Attendance Regularization(On behalf)" [ref=f1e95] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/RegularizationAppAdmin/Index
+              - generic [ref=f1e96]:
+                - generic [ref=f1e97]: 
+                - generic [ref=f1e98]: Attendance Regularization(On behalf)
+            - link " Leave(On behalf)" [ref=f1e100] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/LeaveApp/CreateForOnBehalfCase
+              - generic [ref=f1e101]:
+                - generic [ref=f1e102]: 
+                - generic [ref=f1e103]: Leave(On behalf)
+            - link " Attendance Regularization" [ref=f1e105] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/RegularizationApp/Index
+              - generic [ref=f1e106]:
+                - generic [ref=f1e107]: 
+                - generic [ref=f1e108]: Attendance Regularization
+            - link " Leave" [ref=f1e110] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/LeaveApp/Index
+              - generic [ref=f1e111]:
+                - generic [ref=f1e112]: 
+                - generic [ref=f1e113]: Leave
+            - link " Approval Status" [ref=f1e115] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/Application/AllApplicationMarkStatus
+              - generic [ref=f1e116]:
+                - generic [ref=f1e117]: 
+                - generic [ref=f1e118]: Approval Status
+            - link " OT Approval" [ref=f1e120] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/EmployeeOverTime/Index
+              - generic [ref=f1e121]:
+                - generic [ref=f1e122]: 
+                - generic [ref=f1e123]: OT Approval
+          - generic [ref=f1e124]: Salary
+          - link " Salary Process" [ref=f1e129] [cursor=pointer]:
+            - /url: /CLMS_5_6/app/Payroll/Index
+            - generic [ref=f1e130]:
+              - generic [ref=f1e131]: 
+              - generic [ref=f1e132]: Salary Process
+          - generic [ref=f1e133]: Shift
+          - link " Shift Rotation Pattern" [ref=f1e138] [cursor=pointer]:
+            - /url: /CLMS_5_6/app/ShiftRotationPattern/Index
+            - generic [ref=f1e139]:
+              - generic [ref=f1e140]: 
+              - generic [ref=f1e141]: Shift Rotation Pattern
+          - generic [ref=f1e142]: Reports
+          - generic [ref=f1e145]:
+            - link " Employee Report" [ref=f1e147] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/Reports/ShowEmployeeReport
+              - generic [ref=f1e148]:
+                - generic [ref=f1e149]: 
+                - generic [ref=f1e150]: Employee Report
+            - link " Attendance Details Report" [ref=f1e152] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/Reports/AttendanceDetailsReport
+              - generic [ref=f1e153]:
+                - generic [ref=f1e154]: 
+                - generic [ref=f1e155]: Attendance Details Report
+            - link " Man Hours OT Report" [ref=f1e157] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/Reports/ShowManHoursOTReport
+              - generic [ref=f1e158]:
+                - generic [ref=f1e159]: 
+                - generic [ref=f1e160]: Man Hours OT Report
+            - link " Over Time Register Report" [ref=f1e162] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/Reports/OverTimeRegisterreport
+              - generic [ref=f1e163]:
+                - generic [ref=f1e164]: 
+                - generic [ref=f1e165]: Over Time Register Report
+            - link " CW Contractor Employee App Request Report" [ref=f1e167] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/Reports/ShowCWContractorEmployeeAppRequestReport
+              - generic [ref=f1e168]:
+                - generic [ref=f1e169]: 
+                - generic [ref=f1e170]: CW Contractor Employee App Request Report
+          - generic [ref=f1e171]: Bill Submission
+          - generic [ref=f1e174]:
+            - link " Contractor Bill Submission App" [ref=f1e176] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/ContractorBillSubmissionApp/Index
+              - generic [ref=f1e177]:
+                - generic [ref=f1e178]: 
+                - generic [ref=f1e179]: Contractor Bill Submission App
+            - link " Contractor Bill Submission App Approval" [ref=f1e181] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/ContractorBillSubmissionApp/ContractorBillSubmissionAppStatus
+              - generic [ref=f1e182]:
+                - generic [ref=f1e183]: 
+                - generic [ref=f1e184]: Contractor Bill Submission App Approval
+          - generic [ref=f1e185]: Monthly Compliance Documents
+          - generic [ref=f1e188]:
+            - link " Custom Contractor Liability App" [ref=f1e190] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/CustomContractorLiabilityApp/Index
+              - generic [ref=f1e191]:
+                - generic [ref=f1e192]: 
+                - generic [ref=f1e193]: Custom Contractor Liability App
+            - link " Submit Monthly Compliance Documents" [ref=f1e195] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/ContractorLiability/Index
+              - generic [ref=f1e196]:
+                - generic [ref=f1e197]: 
+                - generic [ref=f1e198]: Submit Monthly Compliance Documents
+            - link " Monthly Compliance Documents Approval" [ref=f1e200] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/Application/ContractorLiabilityApplicationList
+              - generic [ref=f1e201]:
+                - generic [ref=f1e202]: 
+                - generic [ref=f1e203]: Monthly Compliance Documents Approval
+            - link " Custom Contractor Liability Approval Status" [ref=f1e205] [cursor=pointer]:
+              - /url: /CLMS_5_6/app/Application/CustomContractorLiabilityApplicationList
+              - generic [ref=f1e206]:
+                - generic [ref=f1e207]: 
+                - generic [ref=f1e208]: Custom Contractor Liability Approval Status
+  - contentinfo:
+    - generic [ref=f1e211]:
+      - generic [ref=f1e213]:
+        - generic [ref=f1e214]: CLMS ver 5.6.0.39
+        - generic [ref=f1e215]:
+          - link [ref=f1e216] [cursor=pointer]:
+            - /url: https://emsphere.freshdesk.com/support/login
+          - link "Help Desk" [ref=f1e218] [cursor=pointer]:
+            - /url: https://emsphere.freshdesk.com/support/login
+      - generic [ref=f1e221]:
+        - text: Copyright © 2026.
+        - link "emSphere Technologies Pvt. Ltd." [ref=f1e222] [cursor=pointer]:
+          - /url: https://www.emsphere.com/
+        - text: All rights reserved

@@ -2,16 +2,130 @@ const { Given, When, Then } = require('@cucumber/cucumber');
 const SalaryPage = require('../../pages/salary');
 const { expect } = require('@playwright/test');
 
+function isCLMS56(world) {
+    let configuredUrl = '';
+    try { configuredUrl = require('../../utilities/environmentConfig').resolveAppUrl(); } catch (error) {}
+    return /(?:CLMS_5_6|\/CLMS_5_6\/app|clms56)/i.test(
+        `${world.page.url() || ''} ${configuredUrl} ${process.env.CLMS_ENV || ''}`
+    );
+}
+
+async function createSalaryEmployee(world, salaryPage) {
+    const environment = isCLMS56(world) ? 'clms56' : 'clms55';
+    await salaryPage.clearSalaryRunIdentity(environment);
+
+    const masterModule = await import('../../pages/mastermodule/contractoremployee.js');
+    const { ContractorEmployeePage } = masterModule;
+    const { ContractorEmployeeDetailsPage } = require('../../pages/mastermodule/contractorEmployeeDetails.js');
+
+    const employeePage = new ContractorEmployeePage(world.page);
+    await employeePage.clickCreateButton();
+
+    const identityNumber = '8' + Date.now().toString().slice(-11);
+    await employeePage.enterAadhaarNumber(identityNumber);
+    await employeePage.clickVerifyLinkIfVisible();
+    await employeePage.verifyButtonsAndClickSkipVerification();
+
+    const detailsPage = new ContractorEmployeeDetailsPage(world.page);
+    await detailsPage.fillPersonalMandatoryDetails('Salary', 'Automation', 'M', isCLMS56(world) ? '18-11-2001' : '18/11/2001');
+
+    if (isCLMS56(world)) {
+        await detailsPage.fillContractPeriodDetails('18-11-2026', 30);
+        await detailsPage.selectA5DeploymentDropdowns();
+    } else {
+        await detailsPage.fillContractPeriodDetails('26-Dec-2025', 365);
+        await detailsPage.selectMandatoryDropdowns();
+    }
+
+    await detailsPage.scrollToSaveAndClick();
+
+    if (isCLMS56(world)) {
+        const successText = world.page.locator('.swal-text, .modal-body, .alert-success').first();
+        const visible = await successText.isVisible({ timeout: 7000 }).catch(() => false);
+        if (visible) {
+            const ok = world.page.locator('.swal-button--confirm, button:has-text("OK"), button:has-text("Ok")').first();
+            if (await ok.isVisible({ timeout: 3000 }).catch(() => false)) await ok.click({ force: true }).catch(() => {});
+        } else {
+            await world.page.waitForTimeout(3000);
+        }
+    } else {
+        await detailsPage.verifySaveSuccess();
+    }
+
+    salaryPage.persistSalaryIdentity(identityNumber, environment);
+    world.salaryEmployeeIdentityNumber = identityNumber;
+    world.salaryEmployeeEnvironment = environment;
+    console.log(`✅ Created fresh Salary employee ${identityNumber} for ${environment}; Fine/shared identity was not read.`);
+    return identityNumber;
+}
+
+async function ensureSalaryEmployee(world) {
+    const salaryPage = world.salaryPage || new SalaryPage(world.page);
+    world.salaryPage = salaryPage;
+    let record = salaryPage.getSalaryIdentity();
+
+    if (!record) {
+        await createSalaryEmployee(world, salaryPage);
+        record = salaryPage.getSalaryIdentity();
+    }
+
+    const identityNumber = String(record?.identityNumber || '').trim();
+    if (!identityNumber) throw new Error('Run-scoped Salary employee identity is missing.');
+
+    await salaryPage.searchAndSelectSalaryEmployee(identityNumber);
+    await salaryPage.navigateToSalary();
+    world.salaryEmployeeIdentityNumber = identityNumber;
+    console.log(`🔒 Salary scenario will use ONLY isolated identity ${identityNumber} (${salaryPage.getEnvironment()}).`);
+    return identityNumber;
+}
+
+When('User creates a fresh Salary employee for this scenario', { timeout: 180000 }, async function () {
+    if (!this.salaryPage) this.salaryPage = new SalaryPage(this.page);
+    const identityNumber = await createSalaryEmployee(this, this.salaryPage);
+    await this.salaryPage.searchAndSelectSalaryEmployee(identityNumber);
+    await this.salaryPage.navigateToSalary();
+    console.log(`🔒 Scenario 1 selected its fresh Salary identity ${identityNumber}; never used the generic/latest employee record.`);
+});
+
+Given('User reuses the Salary employee for this scenario', { timeout: 180000 }, async function () {
+    await ensureSalaryEmployee(this);
+});
+
 Given('User clicks on the Employee Salary Structure menu option', async function () {
     this.salaryPage = new SalaryPage(this.page);
     await this.salaryPage.navigateToSalary();
+});
+
+Given('User prepares a saved salary structure for this scenario', { timeout: 180000 }, async function () {
+    await this.page.waitForTimeout(1000);
+    const existingRows = await this.page.locator('#tblEmployeeSalaryStructure tbody tr').count().catch(() => 0);
+    const updateVisible = await this.page.locator('#btnUpdateEmployeeSalaryStructure:visible').isVisible().catch(() => false);
+    const effectiveVisible = await this.page.locator('#EmployeeSalaryStructure_EffectiveFrom:visible').isVisible().catch(() => false);
+
+    if (existingRows > 0 || (effectiveVisible && updateVisible)) {
+        console.log('✅ Salary structure already exists or is in edit mode; reuse is sufficient.');
+        return;
+    }
+
+    await this.salaryPage.clickCreate();
+    await this.salaryPage.joinDateSpan.waitFor({ state: 'visible', timeout: 10000 });
+    const joinDate = (await this.salaryPage.joinDateSpan.textContent() || '').trim();
+    if (!joinDate) throw new Error('Employee joining date is missing while preparing Salary baseline.');
+
+    await this.salaryPage.selectEffectiveFrom(joinDate);
+    await this.salaryPage.selectTemplate('Salary GG');
+    await this.salaryPage.selectSalaryStructureAs('Present');
+    this.selectedTemplate = 'Salary GG';
+
+    await this.salaryPage.saveAndVerifySalaryStructure('Salary GG');
+    console.log(`✅ Prepared and saved baseline Salary structure using joining date ${joinDate}.`);
 });
 
 Given('User verifies salary structure table is empty for the first-time allocation', async function () {
     await this.salaryPage.salaryTable.waitFor({ state: 'visible', timeout: 10000 });
 });
 
-When('User clicks on the Create Salary Structure button', async function () {
+When('User clicks on the Create Salary Structure button', { timeout: 120000 }, async function () {
     await this.salaryPage.clickCreate();
 });
 
@@ -21,10 +135,13 @@ When('User reads the employee joining date from the profile', async function () 
     console.log('📅 Employee Joining Date:', this.employeeJoinDate);
 });
 
-When('User selects an Effective From date before the joining date', async function () {
-    const wrongDate = '01-Aug-2023';
-    console.log('📅 [TEST LOG] Selecting Wrong/Before Joining Date from Calendar:', wrongDate);
-    await this.salaryPage.selectEffectiveFrom(wrongDate);
+When('User selects an Effective From date before the joining date {string}', async function (wrongDate) {
+    const resolvedWrongDate = String(wrongDate || '').trim();
+    if (!resolvedWrongDate) {
+        throw new Error('Scenario parameter "wrongEffectiveFrom" is missing or empty.');
+    }
+    console.log('📅 [TEST LOG] Selecting Wrong/Before Joining Date from Calendar:', resolvedWrongDate);
+    await this.salaryPage.selectEffectiveFrom(resolvedWrongDate);
 });
 
 Then('User should see salary popup message {string}', async function (expectedMessage) {
@@ -99,13 +216,14 @@ When('User clicks on the Save button and verifies the record in the salary struc
     await this.attach(reportTable, 'text/markdown');
 });
 
-When('User updates the salary structure with next month effective date and verifies table records', async function () {
+When('User updates the salary structure with next month effective date and verifies table records', { timeout: 120000 }, async function () {
     const reportTable = await this.salaryPage.updateAndVerifySalaryStructure();
     await this.attach(reportTable, 'text/markdown');
 });
 
 Then(
     'User verifies duplicate alert when assigning existing earning head {string} with amount {string}',
+    { timeout: 120000 },
     async function (headName, amount) {
         const reportTable = await this.salaryPage.verifyDuplicateEarningHeadAlert(headName, amount);
         await this.attach(reportTable, 'text/markdown');

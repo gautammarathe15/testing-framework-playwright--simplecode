@@ -6,8 +6,44 @@ let familyPage;
 let oldDetails = {};
 let updatedDetails = {};
 
+function isCLMS56(page) {
+    let configuredUrl = '';
+    try {
+        configuredUrl = require('../../utilities/environmentConfig').resolveAppUrl();
+    } catch (error) {
+        configuredUrl = '';
+    }
+    return /(?:CLMS_5_6|\/CLMS_5_6\/app)/i.test(`${page.url() || ''} ${configuredUrl}`);
+}
+
+function installCLMS56DialogHandler(world) {
+    if (!isCLMS56(world.page)) return;
+    if (world.__familyNativeDialogHandlerInstalled) return;
+
+    world.page.removeAllListeners('dialog');
+    world.page.on('dialog', async dialog => {
+        try {
+            await world.page.evaluate(text => {
+                window.__clms56LastDialogText = text;
+            }, dialog.message()).catch(() => {});
+            await dialog.accept();
+        } catch (error) {
+            // The dialog may already have been dismissed by another handler.
+        }
+    });
+    world.__familyNativeDialogHandlerInstalled = true;
+}
+
 When('User clicks on Family Member link', async function () {
     familyPage = new FamilyPage(this.page);
+
+    if (isCLMS56(this.page)) {
+        oldDetails = {};
+        updatedDetails = {};
+        installCLMS56DialogHandler(this);
+        await prepareCLMS56FamilyEmployee(this.page, this);
+    }
+
     await familyPage.clickFamilyMemberTab();
 });
 
@@ -82,10 +118,18 @@ Then('User clicks the OK button on the family popup', async function () {
 });
 
 Then('User verifies the newly added family member details exist in the grid with name {string}', async function (name) {
+    if (isCLMS56(this.page)) {
+        await familyPage.verifyDetailsInGrid(name, oldDetails.relation, oldDetails.gender, oldDetails.birthdate);
+        return;
+    }
     await familyPage.verifyDetailsInGrid(name, oldDetails.relation, oldDetails.gender, oldDetails.birthdate);
 });
 
 When('User clicks on the Edit pencil icon for the family member entry', async function () {
+    if (isCLMS56(this.page)) {
+        await familyPage.clickEditIcon(updatedDetails.name || oldDetails.name || 'Rahul Darvitkar');
+        return;
+    }
     await familyPage.clickEditIcon();
 });
 
@@ -111,3 +155,11 @@ When('User clicks on the Save button for Family Member', async function () {
 When('User clicks on the Update button for Family Member', async function () {
     await familyPage.clickUpdate();
 });
+
+async function prepareCLMS56FamilyEmployee(page, world) {
+    const employeeIndexUrl = `${require('../../utilities/environmentConfig').resolveAppUrl()}/Employee/Index`;
+    await page.goto(employeeIndexUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForTimeout(750);
+
+    await familyPage.searchAndOpenCLMS56Employee(world);
+}

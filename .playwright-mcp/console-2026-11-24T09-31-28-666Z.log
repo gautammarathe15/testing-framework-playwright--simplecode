@@ -1,0 +1,11 @@
+[      34ms] [LOG] window.sharedVariables.baseUrl /CLMS_5_6/ @ http://localhost/CLMS_5_6/app/Employee/Index:588
+[      34ms] [LOG] window.sharedVariables.appBaseUrl /CLMS_5_6/app @ http://localhost/CLMS_5_6/app/Employee/Index:589
+[      34ms] [LOG] window.sharedVariables.sessionID app @ http://localhost/CLMS_5_6/app/Employee/Index:590
+[      34ms] [LOG] window.sharedVariables.userId 1 @ http://localhost/CLMS_5_6/app/Employee/Index:591
+[      34ms] [LOG] window.sharedVariables.employeeId  @ http://localhost/CLMS_5_6/app/Employee/Index:592
+[ 4908731ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost/CLMS_5_6/images/ClientLogo.jpg:1
+[ 4917220ms] [LOG] window.sharedVariables.baseUrl /CLMS_5_6/ @ http://localhost/CLMS_5_6/app/Dashboard/Index:860
+[ 4917221ms] [LOG] window.sharedVariables.appBaseUrl /CLMS_5_6/app @ http://localhost/CLMS_5_6/app/Dashboard/Index:861
+[ 4917221ms] [LOG] window.sharedVariables.sessionID app @ http://localhost/CLMS_5_6/app/Dashboard/Index:862
+[ 4917221ms] [LOG] window.sharedVariables.userId 1 @ http://localhost/CLMS_5_6/app/Dashboard/Index:863
+[ 4917221ms] [LOG] window.sharedVariables.employeeId  @ http://localhost/CLMS_5_6/app/Dashboard/Index:864

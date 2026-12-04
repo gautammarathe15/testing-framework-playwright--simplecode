@@ -1,0 +1,7 @@
+{
+  "url": "about:blank",
+  "title": "",
+  "text": "",
+  "tabs": [],
+  "tables": []
+}

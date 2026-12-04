@@ -126,6 +126,59 @@ class ContractorEmployeeDetailsPage {
    
     }
 
+    isCLMS56() {
+        let configuredUrl = '';
+        try {
+            configuredUrl = require('../../utilities/environmentConfig').resolveAppUrl();
+        } catch (error) {
+            configuredUrl = '';
+        }
+
+        const targetUrl = `${this.page.url() || ''} ${configuredUrl}`;
+        return /(?:CLMS_5_6|\/CLMS_5_6\/app)/i.test(targetUrl);
+    }
+
+    async waitForCLMS56FormReady(timeout = 15000) {
+        if (!this.isCLMS56()) return;
+
+        await this.page.waitForLoadState('domcontentloaded').catch(() => {});
+        await this.page.waitForTimeout(300);
+        await this.page.locator('body').waitFor({ state: 'visible', timeout }).catch(() => {});
+    }
+
+    async getCLMS56Tab(tabName) {
+        if (!this.isCLMS56()) return null;
+
+        const roleTab = this.page.getByRole('tab', { name: tabName, exact: true });
+        if (await roleTab.count()) return roleTab.first();
+
+        const escapedTabName = tabName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const linkTab = this.page.locator('a.nav-link, a.nav-tab, .nav-tabs a, [role="tab"]')
+            .filter({ hasText: new RegExp(String.raw`^\s*${escapedTabName}\s*$`, 'i') })
+            .first();
+        if (await linkTab.count()) return linkTab;
+
+        return this.page.getByText(tabName, { exact: true }).first();
+    }
+
+    async clickCLMS56RestrictedTab(tabName) {
+        await this.waitForCLMS56FormReady();
+
+        const tab = await this.getCLMS56Tab(tabName);
+        if (!tab) return false;
+
+        await tab.waitFor({ state: 'attached', timeout: 10000 }).catch(() => {});
+        if (!(await tab.count().catch(() => 0))) return false;
+
+        const visible = await tab.isVisible({ timeout: 5000 }).catch(() => false);
+        if (!visible) return false;
+
+        await tab.scrollIntoViewIfNeeded({ timeout: 5000 }).catch(() => {});
+        await tab.click({ timeout: 10000 });
+        await this.page.waitForTimeout(500);
+        return true;
+    }
+
     /**
      * Fast Parallel Visibility Checker with Auto-Scroll Fallback
      */

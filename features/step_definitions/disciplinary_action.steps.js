@@ -77,6 +77,10 @@ Then('User validates that Save button is visible', async function () {
 });
 
 When('User clicks on the Save button for disciplinary action', async function () {
+    const isDuplicateScenario = this.pickle?.tags?.some(tag => tag.name === '@DuplicateValidation');
+    if (isDuplicateScenario) {
+        await disciplinaryPage.completeDuplicateScenarioMandatoryFields();
+    }
     await disciplinaryPage.clickSave();
 });
 
@@ -90,6 +94,8 @@ Then('User clicks on OK button on the disciplinary success popup with message {s
         [[capturedData.issue, capturedData.action, actualMsg, expectedMsg, isMatch]]
     );
     await this.attach(tableText, 'text/plain');
+
+    await disciplinaryPage.clickPopupOK();
 });
 
 Then('User should see the saved disciplinary action details in the table and verify match', async function () {
@@ -193,6 +199,7 @@ Then('User clicks on OK button on the disciplinary update popup with message {st
     await this.attach(reportTable, 'text/plain');
 
     expect(actualMsg).toContain(expectedMsg);
+    await disciplinaryPage.clickPopupOK();
 });
 
 Then('User should see the updated disciplinary action details in the table and verify unchanged fields', async function () {
@@ -222,4 +229,12 @@ Then('User should see the updated disciplinary action details in the table and v
     expect(tableData.date).toContain(expectedUpdatedDate);
     expect(tableData.issue).toContain("Tested Automation Testing");
     expect(tableData.action).toContain("Automation Tester");
+});
+
+When('User uploads the disciplinary action document', async function () {
+    await disciplinaryPage.uploadDocument('sample.png');
+});
+
+When('User completes all visible mandatory disciplinary update fields and saves', async function () {
+    await disciplinaryPage.completeAndSaveForUpdateScenario();
 });

@@ -1,0 +1,16 @@
+[     106ms] [LOG] window.sharedVariables.baseUrl /CLMS_5_6/ @ http://localhost/CLMS_5_6/app/Employee/Index:588
+[     107ms] [LOG] window.sharedVariables.appBaseUrl /CLMS_5_6/app @ http://localhost/CLMS_5_6/app/Employee/Index:589
+[     107ms] [LOG] window.sharedVariables.sessionID app @ http://localhost/CLMS_5_6/app/Employee/Index:590
+[     107ms] [LOG] window.sharedVariables.userId 1 @ http://localhost/CLMS_5_6/app/Employee/Index:591
+[     107ms] [LOG] window.sharedVariables.employeeId  @ http://localhost/CLMS_5_6/app/Employee/Index:592
+[ 3535159ms] [LOG] window.sharedVariables.baseUrl /CLMS_5_6/ @ http://localhost/CLMS_5_6/app/Employee/Index:588
+[ 3535159ms] [LOG] window.sharedVariables.appBaseUrl /CLMS_5_6/app @ http://localhost/CLMS_5_6/app/Employee/Index:589
+[ 3535159ms] [LOG] window.sharedVariables.sessionID app @ http://localhost/CLMS_5_6/app/Employee/Index:590
+[ 3535159ms] [LOG] window.sharedVariables.userId 1 @ http://localhost/CLMS_5_6/app/Employee/Index:591
+[ 3535159ms] [LOG] window.sharedVariables.employeeId  @ http://localhost/CLMS_5_6/app/Employee/Index:592
+[ 3718535ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost/CLMS_5_6/app/Employee/Details/3204:1
+[ 3720200ms] [LOG] window.sharedVariables.baseUrl /CLMS_5_6/ @ http://localhost/CLMS_5_6/app/Dashboard/Index:860
+[ 3720200ms] [LOG] window.sharedVariables.appBaseUrl /CLMS_5_6/app @ http://localhost/CLMS_5_6/app/Dashboard/Index:861
+[ 3720200ms] [LOG] window.sharedVariables.sessionID app @ http://localhost/CLMS_5_6/app/Dashboard/Index:862
+[ 3720200ms] [LOG] window.sharedVariables.userId 1 @ http://localhost/CLMS_5_6/app/Dashboard/Index:863
+[ 3720200ms] [LOG] window.sharedVariables.employeeId  @ http://localhost/CLMS_5_6/app/Dashboard/Index:864

@@ -167,3 +167,47 @@ Then('User should see the updated work order details in table {string}', async f
     );
     await this.attach(updateTableText, 'text/plain');
 });
+
+Given('User prepares the previously saved work order for update on CLMS 5.5', { timeout: 60000 }, async function () {
+    workOrderPage = new WorkOrderPage(this.page);
+    const pageUrl = await this.page.url();
+    const is55 = process.env.CLMS_ENV === 'clms55' || /CLMS_ENT_5\.5/i.test(pageUrl);
+    const is56 = process.env.CLMS_ENV === 'clms56' || /CLMS_5_6/i.test(pageUrl);
+
+    if (is56) {
+        const existing = await workOrderPage.verifyTableData('10003', 'Manpower');
+        if (existing.hasWorkOrder) return;
+
+        await workOrderPage.selectWorkOrderId('1013');
+        await workOrderPage.setInvalidEffectiveFrom();
+        await workOrderPage.clickSave();
+        await workOrderPage.handlePopup();
+        await workOrderPage.setValidEffectiveFrom();
+        await workOrderPage.setInvalidEffectiveTo();
+        await workOrderPage.clickSave();
+        await workOrderPage.handlePopup();
+        await workOrderPage.setValidEffectiveTo();
+        await workOrderPage.clickSave();
+        await workOrderPage.handlePopup();
+        await this.page.waitForTimeout(2000);
+        return;
+    }
+
+    if (!is55) return;
+
+    const existing = await workOrderPage.verifyTableData('10003', 'Manpower');
+    if (existing.hasWorkOrder) return;
+
+    await workOrderPage.selectWorkOrderId('1013');
+    await workOrderPage.setInvalidEffectiveFrom();
+    await workOrderPage.clickSave();
+    await workOrderPage.handlePopup();
+    await workOrderPage.setValidEffectiveFrom();
+    await workOrderPage.setInvalidEffectiveTo();
+    await workOrderPage.clickSave();
+    await workOrderPage.handlePopup();
+    await workOrderPage.setValidEffectiveTo();
+    await workOrderPage.clickSave();
+    await workOrderPage.handlePopup();
+    await this.page.waitForTimeout(2000);
+});

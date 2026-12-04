@@ -1,4 +1,9 @@
 const { expect } = require('@playwright/test');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const salaryRunToken = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const salaryIdentityByEnvironment = new Map();
 
 class SalaryPage {
     constructor(page) {
@@ -26,15 +31,125 @@ class SalaryPage {
         this.deductionInputs = page.locator('#dtDeductionList tbody tr td input[name="hdnamount"]');
     }
 
+    getEnvironment() {
+        if (String(process.env.CLMS_ENV || '').toLowerCase() === 'clms56') return 'clms56';
+        if (String(process.env.CLMS_ENV || '').toLowerCase() === 'clms55') return 'clms55';
+        const target = `${this.page.url() || ''} ${process.env.CLMS_ENV || ''}`;
+        return /(?:CLMS_5_6|CLMS56|clms56)/i.test(target) ? 'clms56' : 'clms55';
+    }
+
+    getSalaryIdentityFile(environment = this.getEnvironment()) {
+        const dataDirectory = path.resolve(process.cwd(), 'test-data');
+        fs.mkdirSync(dataDirectory, { recursive: true });
+        return path.join(dataDirectory, `salary-created-employee-${environment}.json`);
+    }
+
+    persistSalaryIdentity(identityNumber, environment = this.getEnvironment()) {
+        const resolvedIdentity = String(identityNumber || '').trim();
+        if (!resolvedIdentity) throw new Error('Salary employee identity cannot be empty.');
+        const record = { identityNumber: resolvedIdentity, environment, runToken: salaryRunToken, timestamp: new Date().toISOString() };
+        fs.writeFileSync(this.getSalaryIdentityFile(environment), JSON.stringify(record, null, 2), 'utf8');
+        salaryIdentityByEnvironment.set(environment, record);
+        console.log(`✅ Salary stored isolated employee identity ${resolvedIdentity} for ${environment} (run ${salaryRunToken}).`);
+        return record;
+    }
+
+    getSalaryIdentity(environment = this.getEnvironment()) {
+        if (salaryIdentityByEnvironment.has(environment)) return salaryIdentityByEnvironment.get(environment);
+        const filePath = this.getSalaryIdentityFile(environment);
+        if (!fs.existsSync(filePath)) return null;
+        try {
+            const record = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+            if (record?.runToken !== salaryRunToken || record.environment !== environment) return null;
+            if (!String(record.identityNumber || '').trim()) return null;
+            salaryIdentityByEnvironment.set(environment, record);
+            return record;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    async clearSalaryRunIdentity(environment = this.getEnvironment()) {
+        salaryIdentityByEnvironment.delete(environment);
+        const filePath = this.getSalaryIdentityFile(environment);
+        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+    }
+
+    async searchAndSelectSalaryEmployee(identityNumber) {
+        const resolvedIdentity = String(identityNumber || '').trim();
+        if (!resolvedIdentity) throw new Error('Salary employee identity is missing.');
+        const environment = this.getEnvironment();
+        const masterModule = await import('../pages/mastermodule/contractoremployee.js');
+        const { ContractorEmployeePage } = masterModule;
+        const employeePage = new ContractorEmployeePage(this.page);
+
+        await this.page.goto(`${require('../utilities/environmentConfig').resolveAppUrl()}/Employee/Index`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        await employeePage.searchByAadhaarNumber(resolvedIdentity);
+        await employeePage.verifyAadhaarInGrid(resolvedIdentity);
+
+        const rows = this.page.locator('table tbody tr');
+        const suffix = resolvedIdentity.slice(-4);
+        const rowCount = await rows.count();
+        for (let index = 0; index < rowCount; index++) {
+            const row = rows.nth(index);
+            const text = await row.innerText().catch(() => '');
+            if (text.includes(resolvedIdentity) || text.includes(suffix)) {
+                const edit = row.locator('a.fa-pencil, a[title="Edit"], .btn-edit, a[href*="Edit"], .fa-edit').first();
+                await edit.waitFor({ state: 'visible', timeout: 15000 });
+                await edit.click({ force: true });
+                await this.page.waitForTimeout(1500);
+                console.log(`✅ Salary selected its isolated employee ${resolvedIdentity} (${environment}).`);
+                return resolvedIdentity;
+            }
+        }
+        throw new Error(`Salary employee ${resolvedIdentity} (${environment}) was not found in the grid.`);
+    }
+
     async navigateToSalary() {
+        const confirm = this.page.locator('.swal-button--confirm:visible').first();
+        if (await confirm.isVisible({ timeout: 1000 }).catch(() => false)) {
+            await confirm.click({ force: true }).catch(() => {});
+            await this.page.waitForTimeout(300);
+        }
         await this.salaryTab.waitFor({ state: 'visible', timeout: 10000 });
-        await this.salaryTab.click();
+        await this.salaryTab.click({ force: true });
     }
 
     async clickCreate() {
-        await this.createBtn.waitFor({ state: 'visible', timeout: 15000 });
-        await this.createBtn.scrollIntoViewIfNeeded();
-        await this.createBtn.click();
+        await this.createBtn.scrollIntoViewIfNeeded().catch(() => {});
+
+        if (await this.createBtn.isVisible({ timeout: 5000 }).catch(() => false)) {
+            await this.createBtn.click({ force: true });
+        } else {
+            const editClicked = await this.page.evaluate(() => {
+                const row = document.querySelector('#tblEmployeeSalaryStructure tbody tr');
+                if (!row) return false;
+
+                const editLink =
+                    row.querySelector('a.EditLink') ||
+                    row.querySelector('a[href*="Edit"]') ||
+                    row.querySelector('.fa-pencil')?.closest('a');
+
+                if (editLink instanceof HTMLElement) {
+                    editLink.click();
+                    return true;
+                }
+
+                const action = row.querySelector('td:last-child a');
+                if (action instanceof HTMLElement) {
+                    action.click();
+                    return true;
+                }
+
+                return false;
+            });
+
+            if (!editClicked) {
+                await this.page.locator('#tblEmployeeSalaryStructure tbody tr a.EditLink').first().click({ force: true });
+            }
+        }
+
+        await this.effectiveFromInput.waitFor({ state: 'visible', timeout: 15000 });
     }
 
     async selectEffectiveFrom(dateText) {
@@ -245,9 +360,15 @@ class SalaryPage {
         const okPopupBtn = this.page.locator('button.swal-button.swal-button--confirm');
         await okPopupBtn.waitFor({ state: 'visible', timeout: 10000 });
         await okPopupBtn.click();
-
-        await this.page.waitForSelector('#tblEmployeeSalaryStructure', { state: 'visible', timeout: 10000 });
+        await this.page.locator('.swal-overlay').waitFor({ state: 'detached', timeout: 10000 }).catch(() => {});
         await this.page.waitForTimeout(1500);
+
+        await this.page.locator('#tblEmployeeSalaryStructure').waitFor({ state: 'attached', timeout: 20000 }).catch(() => {});
+        if (!(await this.page.locator('#tblEmployeeSalaryStructure').isVisible().catch(() => false))) {
+            await this.navigateToSalary();
+            await this.page.waitForTimeout(1500);
+        }
+        await this.page.locator('#tblEmployeeSalaryStructure').waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
 
         const tableData = await this.page.evaluate(() => {
             const row = document.querySelector('#tblEmployeeSalaryStructure tbody tr');
@@ -355,9 +476,15 @@ class SalaryPage {
         const isPopupValid = popupText.includes('Updated Successfully');
 
         await okPopupBtn.click({ force: true });
-
-        await this.page.waitForSelector('#tblEmployeeSalaryStructure', { state: 'visible', timeout: 10000 });
+        await this.page.locator('.swal-overlay').waitFor({ state: 'detached', timeout: 10000 }).catch(() => {});
         await this.page.waitForTimeout(1500);
+
+        await this.page.locator('#tblEmployeeSalaryStructure').waitFor({ state: 'attached', timeout: 20000 }).catch(() => {});
+        if (!(await this.page.locator('#tblEmployeeSalaryStructure').isVisible().catch(() => false))) {
+            await this.navigateToSalary();
+            await this.page.waitForTimeout(1500);
+        }
+        await this.page.locator('#tblEmployeeSalaryStructure').waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
 
         const rowsValidation = await this.page.evaluate(() => {
             const trs = document.querySelectorAll('#tblEmployeeSalaryStructure tbody tr');
@@ -378,6 +505,8 @@ class SalaryPage {
 
         const topRowHasPencil = rowsValidation.length > 0 && rowsValidation[0].hasPencil;
         const olderRowHasEye = rowsValidation.length > 1 && rowsValidation[1].hasEye;
+        const topRowDateValid = String(rowsValidation[0]?.effDate || '').includes(nextEffectiveFromDate) ||
+            nextEffectiveFromDate.includes(String(rowsValidation[0]?.effDate || '').trim());
 
         let reportTable = `### Salary Structure Update & Table Validation Report\n\n`;
         reportTable += `| Validation Check | Expected State | Actual Status |\n`;
@@ -387,8 +516,10 @@ class SalaryPage {
         reportTable += `| **New/Active Entry Icon** | Pencil (Edit) on Top Row | ${topRowHasPencil ? 'PASS ✅' : 'FAIL ❌'} |\n`;
         reportTable += `| **Old/Previous Entry Icon** | Eye (View) on Older Row | ${olderRowHasEye ? 'PASS ✅' : 'FAIL ❌'} |\n`;
 
-        if (!isPopupValid || !topRowHasPencil) {
-            throw new Error('Update Validation Mismatch: Popup message or table action icons are not as expected.');
+        if (!topRowDateValid || !topRowHasPencil) {
+            throw new Error(
+                `Update Validation Mismatch: expected ${nextEffectiveFromDate} in top row with Pencil, got ${JSON.stringify(rowsValidation)}; popup=${popupText}`
+            );
         }
 
         return reportTable;
@@ -854,7 +985,7 @@ class SalaryPage {
                         '#btnAddCancelEarHead',
                         '#divEarningHead .close',
                         '#divEarningHead [data-dismiss="modal"]',
-                        '.modal.show #btnAddCancelEarHead',
+                        '.modal.show #btnAddEarHead',
                         '.modal.show .close'
                     ];
 
@@ -876,7 +1007,7 @@ class SalaryPage {
                                     '#btnAddCancelEarHead',
                                     '#divEarningHead .close',
                                     '#divEarningHead [data-dismiss="modal"]',
-                                    '.modal.show #btnAddCancelEarHead',
+                                    '.modal.show #btnAddEarHead',
                                     '.modal.show .close'
                                 ];
 

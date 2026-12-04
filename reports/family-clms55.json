@@ -1,0 +1,530 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "contractor-employee-family-member-add,-verify,-update,-and-validation-flow;verify-family-member-add-and-table-validation",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "Verify Family Member Add and Table Validation",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 130254699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 6,
+            "name": "User opens the CLMS login application page",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 178800599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 7,
+            "name": "User enters username \"admin\" and password \"sa\"",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 36245300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "User clicks on the Login button",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 174350000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "User clicks on the Contractor Employee menu option",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 112789400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 10,
+            "name": "User enters \"0387\" in search filter for Aadhaar or employee details",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:9"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3883080300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "User selects the 1st entry from the employee grid",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2035772800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 14,
+            "name": "User clicks on Family Member link",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 26697799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 15,
+            "name": "User should see the Create Family Member option is visible",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:40"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 16512699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 16,
+            "name": "User clicks on the Create Family Member option",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:44"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 36320399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 17,
+            "name": "User enters new family member name \"Rahul Darvitkar\"",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:48"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 115297400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 18,
+            "name": "User selects relation option \"Brother\" from the Family Relation dropdown",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:53"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4246000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 19,
+            "name": "User selects gender \"M\" from the Gender dropdown",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3656299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "User selects family member birthdate \"16 Jun 2000\"",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 57946300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "User clicks on the Save button for Family Member",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:141"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 16059000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 22,
+            "name": "User should see Family Member validation result message \"Saved Successfully\"",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:80"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 33813199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "User clicks the OK button on the family popup",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:106"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10017903099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "User verifies the newly added family member details exist in the grid with name \"Rahul Darvitkar\"",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:110"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 13749700
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 16882399
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@family_module",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "contractor-employee-family-member-add,-verify,-update,-and-validation-flow;verify-family-member-edit-and-update-flow",
+        "keyword": "Scenario",
+        "line": 26,
+        "name": "Verify Family Member Edit and Update Flow",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 91792000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 6,
+            "name": "User opens the CLMS login application page",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 134198400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 7,
+            "name": "User enters username \"admin\" and password \"sa\"",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 24857299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "User clicks on the Login button",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 97835999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "User clicks on the Contractor Employee menu option",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 100430700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 10,
+            "name": "User enters \"0387\" in search filter for Aadhaar or employee details",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:9"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3893978600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "User selects the 1st entry from the employee grid",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2024055100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 27,
+            "name": "User clicks on Family Member link",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 23449700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 28,
+            "name": "User clicks on the Edit pencil icon for the family member entry",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:118"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 38327799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 29,
+            "name": "User updates family member name to \"Rutuja Davidas Sanp\"",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:126"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 65271399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 30,
+            "name": "User selects relation option \"Daughter\" from the Family Relation dropdown",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:53"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3098800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "User selects gender \"F\" from the Gender dropdown",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3998800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 32,
+            "name": "User selects family member birthdate \"30 Dec 2025\"",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:71"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 55322800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 33,
+            "name": "User clicks on the Update button for Family Member",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:145"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 12951100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 34,
+            "name": "User should see Family Member validation result message \"Updated Successfully\"",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:80"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 33653900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 35,
+            "name": "User clicks the OK button on the family popup",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:106"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10010123500
+            }
+          },
+          {
+            "arguments": [
+              {
+                "rows": [
+                  {
+                    "cells": [
+                      "Relation",
+                      "Gender",
+                      "Birthdate"
+                    ]
+                  },
+                  {
+                    "cells": [
+                      "Daughter",
+                      "F",
+                      "30 Dec 2025"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "keyword": "And ",
+            "line": 36,
+            "name": "User verifies the updated family member details match in the grid:",
+            "match": {
+              "location": "features\\step_definitions\\family.steps.js:131"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 16113899
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 13634299
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@family_module",
+            "line": 2
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "contractor-employee-family-member-add,-verify,-update,-and-validation-flow",
+    "line": 3,
+    "keyword": "Feature",
+    "name": "Contractor Employee Family Member Add, Verify, Update, and Validation Flow",
+    "tags": [
+      {
+        "name": "@family_module",
+        "line": 2
+      }
+    ],
+    "uri": "features\\D2_family.feature"
+  }
+]

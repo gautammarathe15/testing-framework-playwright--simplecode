@@ -6,8 +6,8 @@ Feature: Contractor Employee Training Module Verification
     When User enters username "admin" and password "sa"
     And User clicks on the Login button
     And User clicks on the Contractor Employee menu option
-    When User enters "3950695" in search filter for Aadhaar or employee details
-    And User selects the 1st entry from the employee grid
+    When User searches for the persisted employee identity number created by the Card flow for Training
+    And User selects the matching persisted employee row for Training
     And User navigates to Training tab
 
   Scenario: 1. Verify From Date validation against Employee Joining Date

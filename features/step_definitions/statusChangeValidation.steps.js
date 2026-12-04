@@ -36,7 +36,52 @@ async function getDynamicIdentifier(context) {
     return cleanVal || '';
 }
 
+function isCLMS56(page) {
+    let configuredUrl = '';
+    try {
+        configuredUrl = require('../../utilities/environmentConfig').resolveAppUrl();
+    } catch (error) {
+        configuredUrl = '';
+    }
+    return /(?:CLMS_5_6|\/CLMS_5_6\/app)/i.test(`${page.url() || ''} ${configuredUrl}`);
+}
+
 async function performColumnSearch(page, dynamicId) {
+    if (isCLMS56(page)) {
+        const openOkBtn = page.locator('button.swal2-confirm, button.swal-button--confirm, button:has-text("OK")').first();
+        if (await openOkBtn.isVisible({ timeout: 1500 }).catch(() => false)) {
+            await openOkBtn.click({ force: true }).catch(() => {});
+            await page.waitForTimeout(500);
+        }
+
+        await page.waitForLoadState('domcontentloaded').catch(() => {});
+        const searchIcon = page.locator('th:has-text("Aadhaar") img.headerSearchIcon, th:has-text("Aadhar") img.headerSearchIcon, img.headerSearchIcon[data-parentnameofproperty="AadharCardNo"], th:has-text("Aadhaar") [title*="Search" i], th:has-text("Aadhar") [title*="Search" i]').first();
+        if (await searchIcon.isVisible({ timeout: 3000 }).catch(() => false)) {
+            await searchIcon.click({ force: true });
+            await page.waitForTimeout(500);
+        }
+
+        const searchInput = page.locator('#hsAadharCardNo').first();
+        await searchInput.evaluate((el) => {
+            el.scrollIntoView();
+            el.classList.remove('hsHide');
+            if (el.parentElement) el.parentElement.classList.remove('hsHide');
+        }).catch(() => {});
+
+        if (!(await searchInput.isVisible({ timeout: 3000 }).catch(() => false))) {
+            throw new Error('CLMS 5.6 Aadhaar grid search input is hidden and no usable search control exposed it.');
+        }
+
+        await searchInput.waitFor({ state: 'visible', timeout: 10000 });
+        await searchInput.fill('');
+        await searchInput.fill(dynamicId);
+        await searchInput.press('Enter');
+
+        await page.waitForLoadState('networkidle').catch(() => {});
+        await page.waitForTimeout(3000);
+        return;
+    }
+
     const openOkBtn = page.locator('button.swal-button--confirm, button.swal-button, button:has-text("OK")').first();
     if (await openOkBtn.isVisible({ timeout: 1500 }).catch(() => false)) {
         await openOkBtn.click({ force: true }).catch(() => {});
@@ -69,10 +114,13 @@ async function performColumnSearch(page, dynamicId) {
         el.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true, keyCode: 13, key: 'Enter' }));
     });
 
-    await searchInput.press('Enter');
+    await searchInput.press('Enter').catch(() => {});
 
-    await page.waitForLoadState('networkidle').catch(() => {});
-    await page.waitForTimeout(3000);
+    const suffix = String(dynamicId).trim().slice(-4);
+    if (suffix) {
+        const matchingRow = page.locator('table tbody tr').filter({ hasText: new RegExp(suffix, 'i') }).first();
+        await matchingRow.waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
+    }
 }
 
 Then('User searches created employee status in grid by identity number', async function () {
@@ -133,6 +181,26 @@ When('User clicks on Edit icon for the created employee', async function () {
 
     if (!lastFourDigits) {
         throw new Error("Cannot click Edit: Dynamic Identifier is missing in context!");
+    }
+
+    if (isCLMS56(this.page)) {
+        await this.page.waitForLoadState('domcontentloaded').catch(() => {});
+        const openOkBtn = this.page.locator('button.swal2-confirm, button.swal-button--confirm, button:has-text("OK")').first();
+        if (await openOkBtn.isVisible({ timeout: 1500 }).catch(() => false)) {
+            await openOkBtn.click({ force: true }).catch(() => {});
+            await this.page.waitForTimeout(500);
+        }
+
+        const targetRow = this.page.locator('table tbody tr').filter({ hasText: new RegExp(lastFourDigits, 'i') }).first();
+        await expect(targetRow).toBeVisible({ timeout: 15000, message: `Cannot click Edit: Row with digits '${lastFourDigits}' is not visible on CLMS 5.6!` });
+
+        const editBtn = targetRow.locator('a.editLink, i.fa-edit, i.fa-pencil, button:has-text("Edit"), a[title*="Edit" i], [aria-label*="Edit" i]').first();
+        await editBtn.waitFor({ state: 'visible', timeout: 10000 });
+        await editBtn.scrollIntoViewIfNeeded().catch(() => {});
+        await editBtn.click({ force: true });
+        await this.page.waitForLoadState('networkidle').catch(() => {});
+        await this.page.waitForTimeout(1500);
+        return;
     }
 
     const openOkBtn = this.page.locator('button.swal-button--confirm, button.swal-button, button:has-text("OK")').first();
@@ -476,7 +544,7 @@ Then('User verifies Total Count remains unchanged', async function () {
     await this.page.waitForLoadState('networkidle').catch(() => {});
     await this.page.waitForTimeout(1500);
 
-    const totalLocator = this.page.locator('#spnTopRecordCount, #spnTotalRecordCount, span[id*="Top"]').first();
+    const totalLocator = this.page.locator('#spnTopRecordCount, #spnActiveRecordCount, span[id*="Top"]').first();
     await totalLocator.waitFor({ state: 'attached', timeout: 15000 });
     await totalLocator.scrollIntoViewIfNeeded().catch(() => {});
 
@@ -515,7 +583,7 @@ Then('User verifies Active Count remains unchanged', async function () {
     const openOkBtn = this.page.locator('button.swal-button--confirm, button.swal-button, button:has-text("OK")').first();
     if (await openOkBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
         await openOkBtn.click({ force: true }).catch(() => {});
-        await this.page.waitForTimeout(1500);
+        await this.page.waitForTimeout(1000);
     }
 
     await this.page.waitForLoadState('networkidle').catch(() => {});

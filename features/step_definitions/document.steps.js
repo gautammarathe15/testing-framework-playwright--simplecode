@@ -4,8 +4,6 @@ const DocumentPage = require('../../pages/document');
 const path = require('path');
 const fs = require('fs');
 
-let oldDetails = {};
-
 When('User navigates to Document tab', async function () {
     this.documentPage = new DocumentPage(this.page);
     await this.documentPage.navigateToDocument();
@@ -45,11 +43,11 @@ Then('User clicks OK on document popup', async function () {
 
 When('User selects Document Category as {string}', async function (categoryName) {
     if (categoryName === 'Salary') {
-        await this.documentPage.selectCategory('9');
+        await this.documentPage.selectCategory(this.documentPage.isCLMS56() ? { label: categoryName } : '9');
     } else if (categoryName === 'Permanent address proof') {
-        await this.documentPage.selectCategory('1');
+        await this.documentPage.selectCategory(this.documentPage.isCLMS56() ? { label: categoryName } : '1');
     } else {
-        await this.documentPage.selectCategory({ label: categoryName }).catch(() => {});
+        await this.documentPage.selectCategory({ label: categoryName });
     }
 });
 
@@ -68,84 +66,114 @@ When('User uploads invalid file format with .xlsx extension', async function () 
 });
 
 When('User uploads a valid file {string}', async function (fileName) {
-    await this.documentPage.uploadFile(fileName); 
+    await this.documentPage.uploadFile(fileName);
 });
 
 Then('User verifies document details in the list table', async function () {
-    await this.documentPage.documentTable.waitFor({ state: 'visible', timeout: 10000 });
-    const firstRowText = await this.documentPage.documentTable.locator('tbody tr').first().textContent();
-    expect(firstRowText).toContain('Identity proof');
-    expect(firstRowText).toContain('Passport');
+    const row = await this.documentPage.getDocumentRow('Identity proof', 'Passport');
+    expect(row, 'Saved Identity proof / Passport document row was not found').not.toBeNull();
 });
 
 When('User captures current document details as old details', async function () {
-    await this.documentPage.documentTable.waitFor({ state: 'visible', timeout: 10000 });
-    const cells = this.documentPage.documentTable.locator('tbody tr').first().locator('td');
-    oldDetails.category = await cells.nth(0).textContent() || '';
-    oldDetails.type = await cells.nth(1).textContent() || '';
-    oldDetails.date = await cells.nth(2).textContent() || '';
+    const row = await this.documentPage.getDocumentRow('Identity proof', 'Passport');
+    expect(row, 'Identity proof / Passport document row was not found').not.toBeNull();
+    const cells = row.locator('td');
+    this.oldDetails = {
+        category: (await cells.nth(0).textContent().catch(() => '') || '').trim(),
+        type: (await cells.nth(1).textContent().catch(() => '') || '').trim(),
+        date: (await cells.nth(2).textContent().catch(() => '') || '').trim()
+    };
 });
 
 When('User checks if edit pencil icon is visible and clicks on it', async function () {
-    await expect(this.documentPage.editIcon).toBeVisible();
-    await this.documentPage.clickEdit();
+    const row = await this.documentPage.getDocumentRow('Identity proof', 'Passport');
+    expect(row, 'Document row for edit was not found').not.toBeNull();
+    await this.documentPage.clickEdit(row);
 });
 
 Then('User verifies updated document details in the list table and generates comparison report', async function () {
-    await this.documentPage.documentTable.waitFor({ state: 'visible', timeout: 10000 });
-    const cells = this.documentPage.documentTable.locator('tbody tr').first().locator('td');
-    const newCategory = (await cells.nth(0).textContent() || '').trim();
-    const newType = (await cells.nth(1).textContent() || '').trim();
-    const newDate = (await cells.nth(2).textContent() || '').trim();
+    const row = await this.documentPage.getDocumentRow('Permanent address proof', 'Passport');
+    expect(row, 'Updated Permanent address proof / Passport document row was not found').not.toBeNull();
+
+    const cells = row.locator('td');
+    const newCategory = (await cells.nth(0).textContent().catch(() => '') || '').trim();
+    const newType = (await cells.nth(1).textContent().catch(() => '') || '').trim();
+    const newDate = (await cells.nth(2).textContent().catch(() => '') || '').trim();
 
     expect(newCategory).toContain('Permanent address proof');
     expect(newType).toContain('Passport');
 
+    const oldDetails = this.oldDetails || {};
     console.log('\n==================================================');
     console.log('         DOCUMENT UPDATE COMPARISON REPORT          ');
     console.log('==================================================');
     console.log('| Field           | Old Details          | New Details          |');
     console.log('|-----------------|----------------------|----------------------|');
-    console.log(`| Document Cat.   | ${oldDetails.category.trim().padEnd(20)} | ${newCategory.padEnd(20)} |`);
-    console.log(`| Document Type   | ${oldDetails.type.trim().padEnd(20)} | ${newType.padEnd(20)} |`);
-    console.log(`| Date / File     | ${oldDetails.date.trim().padEnd(20)} | ${newDate.padEnd(20)} |`);
+    console.log(`| Document Cat.   | ${(oldDetails.category || '').padEnd(20)} | ${newCategory.padEnd(20)} |`);
+    console.log(`| Document Type   | ${(oldDetails.type || '').padEnd(20)} | ${newType.padEnd(20)} |`);
+    console.log(`| Date / File     | ${(oldDetails.date || '').padEnd(20)} | ${newDate.padEnd(20)} |`);
     console.log('==================================================\n');
 });
 
 When('User checks if delete icon is visible and clicks on it', async function () {
-    const deleteBtn = this.documentPage.page.locator('#btnDelete').first();
-    await expect(deleteBtn).toBeVisible();
-    await this.documentPage.clickDelete();
-    await this.documentPage.clickSweetAlertCancel();
+    const row = await this.documentPage.getDocumentRow('Identity proof', 'Passport');
+    expect(row, 'Document row for delete cancellation was not found').not.toBeNull();
+
+    let dialogHandled = false;
+    const dialogPromise = new Promise(resolve => {
+        this.page.once('dialog', async dialog => {
+            dialogHandled = true;
+            await dialog.dismiss().catch(() => {});
+            resolve(true);
+        });
+    });
+
+    await this.documentPage.clickDelete(row);
+
+    await Promise.race([
+        dialogPromise,
+        new Promise(resolve => setTimeout(resolve, 1200))
+    ]);
+
+    if (!dialogHandled) {
+        await this.documentPage.clickSweetAlertCancel();
+    }
+    await this.documentPage.waitForPopupOrLoad();
 });
 
 Then('User verifies document details still exist in the list table', async function () {
-    await this.documentPage.documentTable.waitFor({ state: 'visible', timeout: 10000 });
-    const rowCount = await this.documentPage.documentTable.locator('tbody tr').count();
-    expect(rowCount).toBeGreaterThan(0);
+    const row = await this.documentPage.getDocumentRow('Identity proof', 'Passport');
+    expect(row, 'Document row unexpectedly disappeared after cancellation').not.toBeNull();
 });
 
 When('User clicks on delete icon again and accepts the alert', async function () {
-    this.page.once('dialog', async dialog => {
-        await dialog.accept();
+    const row = await this.documentPage.getDocumentRow('Identity proof', 'Passport');
+    expect(row, 'Document row for delete confirmation was not found').not.toBeNull();
+
+    let dialogHandled = false;
+    const dialogPromise = new Promise(resolve => {
+        this.page.once('dialog', async dialog => {
+            dialogHandled = true;
+            await dialog.accept().catch(() => {});
+            resolve(true);
+        });
     });
-    
-    // Fixed: used this.documentPage.clickDelete() instead of undefined documentPage.clickDeleteIcon()
-    await this.documentPage.clickDelete();
-    
-    const confirmBtn = this.page.locator('.bootbox-accept, .swal-button--confirm, button:has-text("OK"), button:has-text("Yes")').first();
-    if (await confirmBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
-        await confirmBtn.click();
+
+    await this.documentPage.clickDelete(row);
+
+    await Promise.race([
+        dialogPromise,
+        new Promise(resolve => setTimeout(resolve, 1200))
+    ]);
+
+    if (!dialogHandled) {
+        await this.documentPage.clickSweetAlertConfirm();
     }
+    await this.documentPage.waitForPopupOrLoad();
 });
 
 Then('User verifies document details are removed from the list table', async function () {
-    await this.page.waitForTimeout(2000);
-    const rowCount = await this.documentPage.documentTable.locator('tbody tr').count();
-    if (rowCount > 0) {
-        const text = await this.documentPage.documentTable.locator('tbody tr').first().textContent();
-        expect(text).not.toContain('Permanent address proof');
-    } else {
-        expect(rowCount).toBe(0);
-    }
+    await this.page.waitForTimeout(this.documentPage.isCLMS56() ? 1500 : 1000);
+    const row = await this.documentPage.getDocumentRow('Identity proof', 'Passport');
+    expect(row, 'Deleted Identity proof / Passport document row is still present').toBeNull();
 });

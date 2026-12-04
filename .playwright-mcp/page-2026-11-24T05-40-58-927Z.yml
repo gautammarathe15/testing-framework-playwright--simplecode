@@ -1,0 +1,39 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - navigation [ref=e6]
+  - generic [ref=e7]:
+    - generic [ref=e9]:
+      - generic [ref=e12]:
+        - link:
+          - /url: "#divModalLogin"
+        - generic [ref=e14]:
+          - heading [level=2] [ref=e15]
+          - generic [ref=e17]:
+            - generic [ref=e18]:
+              - generic [ref=e19]:
+                - generic [ref=e20]: 
+                - textbox "User Name" [active] [ref=e22]
+              - generic [ref=e23]:
+                - generic [ref=e24]: 
+                - textbox "Password" [ref=e26]
+            - generic [ref=e27]:
+              - button "Login" [ref=e28] [cursor=pointer]
+              - link "Forgot Password" [ref=e30] [cursor=pointer]:
+                - /url: "#forgotPassword"
+      - generic [ref=e34]:
+        - text: Copyright © 2026.
+        - link "emSphere Technologies Pvt. Ltd." [ref=e35] [cursor=pointer]:
+          - /url: https://www.emsphere.com/
+        - text: All rights reserved
+      - generic: 
+    - table [ref=e38]:
+      - rowgroup [ref=e39]:
+        - row [ref=e40]:
+          - cell [ref=e41]
+          - cell [ref=e43]:
+            - link "Fresh Desk" [ref=e44] [cursor=pointer]:
+              - /url: https://emsphere.freshdesk.com/support/login
+        - row [ref=e45]:
+          - cell [ref=e46]:
+            - link "Email to Support" [ref=e47] [cursor=pointer]:
+              - /url: mailto:support@emsphere.com

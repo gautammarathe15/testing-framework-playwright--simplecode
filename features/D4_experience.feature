@@ -1,13 +1,13 @@
-@experience
-Feature: Contractor Employee Qualification Add and Validation Flow
+@experience_module
+Feature: Contractor Employee Experience Add and Validation Flow
 
   Background:
     Given User opens the CLMS login application page
     When User enters username "admin" and password "sa"
     And User clicks on the Login button
     And User clicks on the Contractor Employee menu option
-    When User enters "3950695" in search filter for Aadhaar or employee details
-    And User selects the 1st entry from the employee grid
+    When User searches for the persisted employee identity number created by the Card flow
+    And User selects the matching persisted employee row for Experience
 
   Scenario: Verify Employee Experience form functionality, validations, and saving
     When User clicks on the "Experience" tab

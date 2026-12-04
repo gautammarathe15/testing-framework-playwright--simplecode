@@ -8,9 +8,8 @@ Feature: Employee Fine Management
     When User enters username "admin" and password "sa"
     And User clicks on the Login button
     And User clicks on the Contractor Employee menu option
-    And User enters "3950695" in search filter for Aadhaar or employee details
-    And User selects the 1st entry from the employee grid
-     Given User clicks on the Fine Option menu
+    And User creates and selects a separate employee for Fine
+    Given User clicks on the Fine Option menu
     And User clicks on the create disciplinary option
 
   Scenario: 1 . Verify validation when Date of Offence is missing

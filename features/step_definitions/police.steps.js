@@ -46,14 +46,22 @@ When('User selects current date minus 1 in Verification Date textbox', async fun
 
 When('User selects Todays date in Verification Date textbox', async function () {
     const now = new Date();
-    
-    selectedDateStored = now.toLocaleDateString('en-GB', { 
-        day: '2-digit', 
-        month: 'short', 
-        year: 'numeric' 
+
+    selectedDateStored = now.toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
     }).replace(/ /g, '-');
 
     await this.policePage.selectVerificationDateFromCalendar(now);
+
+    const nextMonthFirst = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+
+    if (process.env.CLMS_ENV === 'clms56') {
+        await this.policePage.setNextVerificationDate(nextMonthFirst);
+    } else {
+        await this.policePage.setNextVerificationDate(nextMonthFirst);
+    }
 });
 
 When('User leaves Verification Date blank', async function () {

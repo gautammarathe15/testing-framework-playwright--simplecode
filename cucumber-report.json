@@ -1,0 +1,2790 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "employee-disciplinary-action-module-automation;1.-verify-negative-validation-for-mandatory-fields-in-disciplinary-action",
+        "keyword": "Scenario Outline",
+        "line": 39,
+        "name": "1. Verify negative validation for mandatory fields in Disciplinary Action",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 139709200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 5,
+            "name": "User opens the CLMS login application page",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 156849599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 6,
+            "name": "User enters username \"admin\" and password \"sa\"",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 43286299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 7,
+            "name": "User clicks on the Login button",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 193120599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "User clicks on the Contractor Employee menu option",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 123131100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "User clicks on the Create button",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 124526100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "User verifies Aadhaar Card input field is visible",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 235575000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "User enters dynamic valid Aadhaar number",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeDetails.steps.js:20"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 18290500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "User stores the dynamically created identity number for card scenarios",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:28"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1379200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "User clicks on the Verify link if visible",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:105"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 287401000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "User should see Submit and Skip Verification options and click Skip Verification",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:111"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 699868000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "User fills mandatory Personal details with First Name \"Siddhi\", Last Name \"Bhoparikar\", Gender \"M\", and DOB \"20-Dec-2000\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:357"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1230608399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "User fills Contract Period details with Contract From \"16-Aug-2025\" and Contract Period In Days \"144\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:363"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1803858499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 17,
+            "name": "User fills all mandatory Deployment details with Subsidiary \"A.k enterprise\", Division \"Sales\", Department \"Software\", Category \"Staff Employee\", Grade \"B\", Designation \"Jr Engineer\", Location \"Pune\", Skilled Level \"Semi-Skilled\", and Contractor \"GG ROOT\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:339"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4615771199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 18,
+            "name": "User verifies default Status is \"Active\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:369"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 32254300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 19,
+            "name": "User clicks on the Save button",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:198"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 201721199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "User clicks on OK button on success popup",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:143"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8210699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "User searches created employee status in grid by identity number",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\statusChangeValidation.steps.js:126"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2632328799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "User clicks on Edit icon for the created employee",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\statusChangeValidation.steps.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2046935800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "User selects the 1st entry from the employee grid",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:146"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 13661200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "User clicks on the Disciplinary Action menu option",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 32362399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 28,
+            "name": "User checks and clicks on the Create Disciplinary Action button",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 884390699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 29,
+            "name": "User selects the 1st date of current month in Action Taken On Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:47"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 386103499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 30,
+            "name": "User selects Reason as Disciplinary Action from dropdown",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4559300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "User selects current date in Issue Reported Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:55"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 354929400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 32,
+            "name": "User enters Issue as \"\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:59"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6873999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 33,
+            "name": "User enters Action Taken as \"Automation Tester\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:64"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5223999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 34,
+            "name": "User clicks on the Save button for disciplinary action",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 30195100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 35,
+            "name": "User should see mandatory validation popup for disciplinary with message \"Fill all mandatory fields with appropriate data\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:123"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 455606400
+            },
+            "embeddings": [
+              {
+                "data": "\n=== Disciplinary Mandatory Validation Report ===\n+----------------------------------------------------+-------------------------------------------------+--------------+\n| Actual Popup on UI                                 | Expected Popup                                  | Status       |\n+----------------------------------------------------+-------------------------------------------------+--------------+\n| Fill all mandatory fields with appropriate data OK | Fill all mandatory fields with appropriate data | Match        |\n+----------------------------------------------------+-------------------------------------------------+--------------+\nTimestamp: 4/12/2026, 11:11:31 am\n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 20972499
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@disciplinary_action",
+            "line": 1
+          },
+          {
+            "name": "@NegativeValidation",
+            "line": 26
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "employee-disciplinary-action-module-automation;1.-verify-negative-validation-for-mandatory-fields-in-disciplinary-action",
+        "keyword": "Scenario Outline",
+        "line": 40,
+        "name": "1. Verify negative validation for mandatory fields in Disciplinary Action",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 114446100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 5,
+            "name": "User opens the CLMS login application page",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 137262500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 6,
+            "name": "User enters username \"admin\" and password \"sa\"",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 29054700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 7,
+            "name": "User clicks on the Login button",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 105492500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "User clicks on the Contractor Employee menu option",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 110545599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "User clicks on the Create button",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 97228399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "User verifies Aadhaar Card input field is visible",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 202277200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "User enters dynamic valid Aadhaar number",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeDetails.steps.js:20"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 18660899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "User stores the dynamically created identity number for card scenarios",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:28"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 844499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "User clicks on the Verify link if visible",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:105"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 289539799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "User should see Submit and Skip Verification options and click Skip Verification",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:111"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 698355700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "User fills mandatory Personal details with First Name \"Siddhi\", Last Name \"Bhoparikar\", Gender \"M\", and DOB \"20-Dec-2000\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:357"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1235772099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "User fills Contract Period details with Contract From \"16-Aug-2025\" and Contract Period In Days \"144\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:363"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1814696899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 17,
+            "name": "User fills all mandatory Deployment details with Subsidiary \"A.k enterprise\", Division \"Sales\", Department \"Software\", Category \"Staff Employee\", Grade \"B\", Designation \"Jr Engineer\", Location \"Pune\", Skilled Level \"Semi-Skilled\", and Contractor \"GG ROOT\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:339"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4623070700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 18,
+            "name": "User verifies default Status is \"Active\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:369"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 24771899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 19,
+            "name": "User clicks on the Save button",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:198"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 206257200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "User clicks on OK button on success popup",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:143"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3696499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "User searches created employee status in grid by identity number",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\statusChangeValidation.steps.js:126"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2634512099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "User clicks on Edit icon for the created employee",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\statusChangeValidation.steps.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2047599099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "User selects the 1st entry from the employee grid",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:146"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 12432500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "User clicks on the Disciplinary Action menu option",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 31430000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 28,
+            "name": "User checks and clicks on the Create Disciplinary Action button",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 886067999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 29,
+            "name": "User selects the 1st date of current month in Action Taken On Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:47"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 364104500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 30,
+            "name": "User selects Reason as Disciplinary Action from dropdown",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2869099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "User selects current date in Issue Reported Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:55"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 340615899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 32,
+            "name": "User enters Issue as \"Tested Automation Testing\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:59"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5834299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 33,
+            "name": "User enters Action Taken as \"\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:64"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8367399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 34,
+            "name": "User clicks on the Save button for disciplinary action",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 30571400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 35,
+            "name": "User should see mandatory validation popup for disciplinary with message \"Fill all mandatory fields with appropriate data\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:123"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 447469299
+            },
+            "embeddings": [
+              {
+                "data": "\n=== Disciplinary Mandatory Validation Report ===\n+----------------------------------------------------+-------------------------------------------------+--------------+\n| Actual Popup on UI                                 | Expected Popup                                  | Status       |\n+----------------------------------------------------+-------------------------------------------------+--------------+\n| Fill all mandatory fields with appropriate data OK | Fill all mandatory fields with appropriate data | Match        |\n+----------------------------------------------------+-------------------------------------------------+--------------+\nTimestamp: 4/12/2026, 11:11:48 am\n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 18173099
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@disciplinary_action",
+            "line": 1
+          },
+          {
+            "name": "@NegativeValidation",
+            "line": 26
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "employee-disciplinary-action-module-automation;1.-verify-negative-validation-for-mandatory-fields-in-disciplinary-action",
+        "keyword": "Scenario Outline",
+        "line": 41,
+        "name": "1. Verify negative validation for mandatory fields in Disciplinary Action",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 109125599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 5,
+            "name": "User opens the CLMS login application page",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 827280699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 6,
+            "name": "User enters username \"admin\" and password \"sa\"",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 23162300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 7,
+            "name": "User clicks on the Login button",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 297723899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "User clicks on the Contractor Employee menu option",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 221106699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "User clicks on the Create button",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 113383300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "User verifies Aadhaar Card input field is visible",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 218421699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "User enters dynamic valid Aadhaar number",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeDetails.steps.js:20"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 20025499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "User stores the dynamically created identity number for card scenarios",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:28"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 972300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "User clicks on the Verify link if visible",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:105"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 309884899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "User should see Submit and Skip Verification options and click Skip Verification",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:111"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 690300699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "User fills mandatory Personal details with First Name \"Siddhi\", Last Name \"Bhoparikar\", Gender \"M\", and DOB \"20-Dec-2000\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:357"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1217086900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "User fills Contract Period details with Contract From \"16-Aug-2025\" and Contract Period In Days \"144\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:363"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1813398399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 17,
+            "name": "User fills all mandatory Deployment details with Subsidiary \"A.k enterprise\", Division \"Sales\", Department \"Software\", Category \"Staff Employee\", Grade \"B\", Designation \"Jr Engineer\", Location \"Pune\", Skilled Level \"Semi-Skilled\", and Contractor \"GG ROOT\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:339"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4634652000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 18,
+            "name": "User verifies default Status is \"Active\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:369"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 21710200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 19,
+            "name": "User clicks on the Save button",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:198"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 179389100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "User clicks on OK button on success popup",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:143"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3475899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "User searches created employee status in grid by identity number",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\statusChangeValidation.steps.js:126"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2623917699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "User clicks on Edit icon for the created employee",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\statusChangeValidation.steps.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2044867200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "User selects the 1st entry from the employee grid",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:146"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10122400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "User clicks on the Disciplinary Action menu option",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 40255599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 28,
+            "name": "User checks and clicks on the Create Disciplinary Action button",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 892156999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 29,
+            "name": "User selects the 1st date of current month in Action Taken On Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:47"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 369358800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 30,
+            "name": "User selects Reason as Disciplinary Action from dropdown",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3351000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 31,
+            "name": "User selects current date in Issue Reported Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:55"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 339840199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 32,
+            "name": "User enters Issue as \"\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:59"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5608199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 33,
+            "name": "User enters Action Taken as \"\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:64"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5860300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 34,
+            "name": "User clicks on the Save button for disciplinary action",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 40692399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 35,
+            "name": "User should see mandatory validation popup for disciplinary with message \"Fill all mandatory fields with appropriate data\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:123"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 443548800
+            },
+            "embeddings": [
+              {
+                "data": "\n=== Disciplinary Mandatory Validation Report ===\n+----------------------------------------------------+-------------------------------------------------+--------------+\n| Actual Popup on UI                                 | Expected Popup                                  | Status       |\n+----------------------------------------------------+-------------------------------------------------+--------------+\n| Fill all mandatory fields with appropriate data OK | Fill all mandatory fields with appropriate data | Match        |\n+----------------------------------------------------+-------------------------------------------------+--------------+\nTimestamp: 4/12/2026, 11:12:05 am\n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 19076600
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@disciplinary_action",
+            "line": 1
+          },
+          {
+            "name": "@NegativeValidation",
+            "line": 26
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "employee-disciplinary-action-module-automation;2.-verify-successful-creation-of-employee-disciplinary-action",
+        "keyword": "Scenario",
+        "line": 44,
+        "name": "2. Verify successful creation of Employee Disciplinary Action",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 198655200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 5,
+            "name": "User opens the CLMS login application page",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 132262999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 6,
+            "name": "User enters username \"admin\" and password \"sa\"",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 30777699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 7,
+            "name": "User clicks on the Login button",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 105545100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "User clicks on the Contractor Employee menu option",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 138095600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "User clicks on the Create button",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 98824899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "User verifies Aadhaar Card input field is visible",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 211412300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "User enters dynamic valid Aadhaar number",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeDetails.steps.js:20"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 19675199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "User stores the dynamically created identity number for card scenarios",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:28"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 937400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "User clicks on the Verify link if visible",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:105"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 282743399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "User should see Submit and Skip Verification options and click Skip Verification",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:111"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 702226500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "User fills mandatory Personal details with First Name \"Siddhi\", Last Name \"Bhoparikar\", Gender \"M\", and DOB \"20-Dec-2000\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:357"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1228230999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "User fills Contract Period details with Contract From \"16-Aug-2025\" and Contract Period In Days \"144\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:363"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1810421499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 17,
+            "name": "User fills all mandatory Deployment details with Subsidiary \"A.k enterprise\", Division \"Sales\", Department \"Software\", Category \"Staff Employee\", Grade \"B\", Designation \"Jr Engineer\", Location \"Pune\", Skilled Level \"Semi-Skilled\", and Contractor \"GG ROOT\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:339"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4630483200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 18,
+            "name": "User verifies default Status is \"Active\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:369"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 25716500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 19,
+            "name": "User clicks on the Save button",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:198"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 187533400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "User clicks on OK button on success popup",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:143"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8635799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "User searches created employee status in grid by identity number",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\statusChangeValidation.steps.js:126"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2642778299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "User clicks on Edit icon for the created employee",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\statusChangeValidation.steps.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2051229699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "User selects the 1st entry from the employee grid",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:146"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11481099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "User clicks on the Disciplinary Action menu option",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 32697200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 45,
+            "name": "User checks and clicks on the Create Disciplinary Action button",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 867830499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 46,
+            "name": "User selects the 1st date of current month in Action Taken On Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:47"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 383219199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 47,
+            "name": "User selects Reason as Disciplinary Action from dropdown",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3204699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 48,
+            "name": "User selects current date in Issue Reported Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:55"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 338540300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 49,
+            "name": "User enters Issue as \"Tested Automation Testing\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:59"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4665600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 50,
+            "name": "User enters Action Taken as \"Automation Tester\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:64"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6970399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 51,
+            "name": "User validates that Cancel button is visible and clicking it hides the table",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:69"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 34313299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 52,
+            "name": "User checks and clicks on the Create Disciplinary Action button",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 886265299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 53,
+            "name": "User selects the 1st date of current month in Action Taken On Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:47"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 370994699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 54,
+            "name": "User selects Reason as Disciplinary Action from dropdown",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3245299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 55,
+            "name": "User selects current date in Issue Reported Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:55"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 340959600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 56,
+            "name": "User enters Issue as \"Tested Automation Testing\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:59"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4884200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 57,
+            "name": "User enters Action Taken as \"Automation Tester\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:64"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4465599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 58,
+            "name": "User validates that Save button is visible",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:75"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2220700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 59,
+            "name": "User clicks on the Save button for disciplinary action",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 42711199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 60,
+            "name": "User clicks on OK button on the disciplinary success popup with message \"Saved Successfully\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 961705799
+            },
+            "embeddings": [
+              {
+                "data": "\n=== Disciplinary Action Success Report ===\n+---------------------------+-------------------+-----------------------+--------------------+----------------+\n| Issue                     | Action Taken      | Actual Popup on UI    | Expected Popup     | Match (Yes/No) |\n+---------------------------+-------------------+-----------------------+--------------------+----------------+\n| Tested Automation Testing | Automation Tester | Saved Successfully OK | Saved Successfully | Yes            |\n+---------------------------+-------------------+-----------------------+--------------------+----------------+\nTimestamp: 4/12/2026, 11:12:23 am\n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 61,
+            "name": "User should see the saved disciplinary action details in the table and verify match",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:101"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 16685900
+            },
+            "embeddings": [
+              {
+                "data": "\n=== Disciplinary Table Data Verification Report ===\n+---------------------------+---------------------------+--------------+-------------------+-------------------+---------------+\n| Expected Issue            | Table Issue               | Issue Status | Expected Action   | Table Action      | Action Status |\n+---------------------------+---------------------------+--------------+-------------------+-------------------+---------------+\n| Tested Automation Testing | Tested Automation Testing | Match        | Automation Tester | Automation Tester | Match         |\n+---------------------------+---------------------------+--------------+-------------------+-------------------+---------------+\nTimestamp: 4/12/2026, 11:12:24 am\n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 18961500
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@disciplinary_action",
+            "line": 1
+          },
+          {
+            "name": "@PositiveValidation",
+            "line": 43
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "employee-disciplinary-action-module-automation;3.-verify-duplicate-record-validation-for-employee-disciplinary-action",
+        "keyword": "Scenario",
+        "line": 64,
+        "name": "3. Verify duplicate record validation for Employee Disciplinary Action",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 108853999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 5,
+            "name": "User opens the CLMS login application page",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 131370499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 6,
+            "name": "User enters username \"admin\" and password \"sa\"",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 27503700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 7,
+            "name": "User clicks on the Login button",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 102537399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "User clicks on the Contractor Employee menu option",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 128907099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "User clicks on the Create button",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 81520099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "User verifies Aadhaar Card input field is visible",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 217289300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "User enters dynamic valid Aadhaar number",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeDetails.steps.js:20"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 19746499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "User stores the dynamically created identity number for card scenarios",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:28"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 968300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "User clicks on the Verify link if visible",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:105"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 302987099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "User should see Submit and Skip Verification options and click Skip Verification",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:111"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 701370399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "User fills mandatory Personal details with First Name \"Siddhi\", Last Name \"Bhoparikar\", Gender \"M\", and DOB \"20-Dec-2000\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:357"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1239903600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "User fills Contract Period details with Contract From \"16-Aug-2025\" and Contract Period In Days \"144\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:363"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1829911599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 17,
+            "name": "User fills all mandatory Deployment details with Subsidiary \"A.k enterprise\", Division \"Sales\", Department \"Software\", Category \"Staff Employee\", Grade \"B\", Designation \"Jr Engineer\", Location \"Pune\", Skilled Level \"Semi-Skilled\", and Contractor \"GG ROOT\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:339"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4613096900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 18,
+            "name": "User verifies default Status is \"Active\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:369"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 34695600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 19,
+            "name": "User clicks on the Save button",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:198"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 257960200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "User clicks on OK button on success popup",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:143"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7518500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "User searches created employee status in grid by identity number",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\statusChangeValidation.steps.js:126"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2667183699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "User clicks on Edit icon for the created employee",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\statusChangeValidation.steps.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2048778699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "User selects the 1st entry from the employee grid",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:146"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8467799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "User clicks on the Disciplinary Action menu option",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 43362099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 65,
+            "name": "User checks and clicks on the Create Disciplinary Action button",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 904855100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 66,
+            "name": "User selects the 1st date of current month in Action Taken On Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:47"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 408156600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 67,
+            "name": "User selects Reason as Disciplinary Action from dropdown",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2739900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 68,
+            "name": "User selects current date in Issue Reported Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:55"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 370849999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 69,
+            "name": "User enters Issue as \"Tested Automation Testing\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:59"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5427599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 70,
+            "name": "User enters Action Taken as \"Automation Tester\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:64"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5577099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 71,
+            "name": "User clicks on the Save button for disciplinary action",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 36587500
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 72,
+            "name": "User clicks on OK button on the disciplinary success popup with message \"Saved Successfully\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 973208700
+            },
+            "embeddings": [
+              {
+                "data": "\n=== Disciplinary Action Success Report ===\n+---------------------------+-------------------+-----------------------+--------------------+----------------+\n| Issue                     | Action Taken      | Actual Popup on UI    | Expected Popup     | Match (Yes/No) |\n+---------------------------+-------------------+-----------------------+--------------------+----------------+\n| Tested Automation Testing | Automation Tester | Saved Successfully OK | Saved Successfully | Yes            |\n+---------------------------+-------------------+-----------------------+--------------------+----------------+\nTimestamp: 4/12/2026, 11:12:41 am\n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 73,
+            "name": "User checks and clicks on the Create Disciplinary Action button",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 853594299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 74,
+            "name": "User selects the 1st date of current month in Action Taken On Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:47"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 385843200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 75,
+            "name": "User selects Reason as Disciplinary Action from dropdown",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6080199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 76,
+            "name": "User selects current date in Issue Reported Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:55"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 368812999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 77,
+            "name": "User enters Issue as \"Tested Automation Testing\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:59"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4343800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 78,
+            "name": "User enters Action Taken as \"Automation Tester\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:64"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4407600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 79,
+            "name": "User clicks on the Save button for disciplinary action",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 28911100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 80,
+            "name": "User should see duplicate record validation popup for disciplinary with message \"Disciplinary action record for this date already exists.\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:156"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 443512600
+            },
+            "embeddings": [
+              {
+                "data": "\n=== Disciplinary Duplicate Record Validation Report ===\n+-------------------------------------------------------------+----------------------------------------------------------+--------------+\n| Actual Popup on UI                                          | Expected Popup                                           | Status       |\n+-------------------------------------------------------------+----------------------------------------------------------+--------------+\n| Disciplinary action record for this date already exists. OK | Disciplinary action record for this date already exists. | Match        |\n+-------------------------------------------------------------+----------------------------------------------------------+--------------+\nTimestamp: 4/12/2026, 11:12:43 am\n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 22236300
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@disciplinary_action",
+            "line": 1
+          },
+          {
+            "name": "@DuplicateValidation",
+            "line": 63
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "employee-disciplinary-action-module-automation;4.-verify-successful-update-of-employee-disciplinary-action",
+        "keyword": "Scenario",
+        "line": 83,
+        "name": "4. Verify successful update of Employee Disciplinary Action",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 98682300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 5,
+            "name": "User opens the CLMS login application page",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:19"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 136109200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 6,
+            "name": "User enters username \"admin\" and password \"sa\"",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:25"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 31664300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 7,
+            "name": "User clicks on the Login button",
+            "match": {
+              "location": "features\\step_definitions\\login.steps.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 101897800
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "User clicks on the Contractor Employee menu option",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 121492899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 9,
+            "name": "User clicks on the Create button",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 90776300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "User verifies Aadhaar Card input field is visible",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:79"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 216020499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 11,
+            "name": "User enters dynamic valid Aadhaar number",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeDetails.steps.js:20"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 24196000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "User stores the dynamically created identity number for card scenarios",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:28"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 993499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 13,
+            "name": "User clicks on the Verify link if visible",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:105"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 297063899
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "User should see Submit and Skip Verification options and click Skip Verification",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:111"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 694829999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "User fills mandatory Personal details with First Name \"Siddhi\", Last Name \"Bhoparikar\", Gender \"M\", and DOB \"20-Dec-2000\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:357"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1258686900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "User fills Contract Period details with Contract From \"16-Aug-2025\" and Contract Period In Days \"144\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:363"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1875469299
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 17,
+            "name": "User fills all mandatory Deployment details with Subsidiary \"A.k enterprise\", Division \"Sales\", Department \"Software\", Category \"Staff Employee\", Grade \"B\", Designation \"Jr Engineer\", Location \"Pune\", Skilled Level \"Semi-Skilled\", and Contractor \"GG ROOT\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:339"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4628622399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 18,
+            "name": "User verifies default Status is \"Active\"",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:369"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 20232699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 19,
+            "name": "User clicks on the Save button",
+            "match": {
+              "location": "features\\step_definitions\\contractorEmployeeForm.steps.js:198"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 252038100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 20,
+            "name": "User clicks on OK button on success popup",
+            "match": {
+              "location": "features\\step_definitions\\master.steps.js:143"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10450700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 21,
+            "name": "User searches created employee status in grid by identity number",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\statusChangeValidation.steps.js:126"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2711894599
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "User clicks on Edit icon for the created employee",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\statusChangeValidation.steps.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2044470199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "User selects the 1st entry from the employee grid",
+            "match": {
+              "location": "file:\\D:\\CLMS-Automation\\testing-framework-playwright--simplecode\\features\\step_definitions\\card.steps.js:146"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8997799
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "User clicks on the Disciplinary Action menu option",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 46857499
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 84,
+            "name": "User checks and clicks on the Create Disciplinary Action button",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:42"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 868367199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 85,
+            "name": "User selects the 1st date of current month in Action Taken On Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:47"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 383758300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 86,
+            "name": "User selects Reason as Disciplinary Action from dropdown",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:51"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4311600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 87,
+            "name": "User selects current date in Issue Reported Date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:55"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 360524300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 88,
+            "name": "User enters Issue as \"Tested Automation Testing\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:59"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4390399
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 89,
+            "name": "User enters Action Taken as \"Automation Tester\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:64"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3935200
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 90,
+            "name": "User uploads the disciplinary action document",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:234"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 515433999
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 91,
+            "name": "User completes all visible mandatory disciplinary update fields and saves",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:238"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 550151700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 92,
+            "name": "User clicks on OK button on the disciplinary success popup with message \"Saved Successfully\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:87"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 958978400
+            },
+            "embeddings": [
+              {
+                "data": "\n=== Disciplinary Action Success Report ===\n+---------------------------+-------------------+-----------------------+--------------------+----------------+\n| Issue                     | Action Taken      | Actual Popup on UI    | Expected Popup     | Match (Yes/No) |\n+---------------------------+-------------------+-----------------------+--------------------+----------------+\n| Tested Automation Testing | Automation Tester | Saved Successfully OK | Saved Successfully | Yes            |\n+---------------------------+-------------------+-----------------------+--------------------+----------------+\nTimestamp: 4/12/2026, 11:13:01 am\n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 93,
+            "name": "User clicks on the edit pencil icon of the first disciplinary record",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:174"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 535874100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 94,
+            "name": "User clears Action Taken On Date and selects today's date",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:178"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1023032600
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 95,
+            "name": "User validates that Update button is visible",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:182"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3251300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 96,
+            "name": "User clicks on the Update button for disciplinary action",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:186"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 36740300
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 97,
+            "name": "User clicks on OK button on the disciplinary update popup with message \"Updated Successfully\"",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:190"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 982043600
+            },
+            "embeddings": [
+              {
+                "data": "\n=== Disciplinary Action Update Report ===\n+-------------------------+----------------------+--------------+\n| Actual Popup on UI      | Expected Popup       | Status       |\n+-------------------------+----------------------+--------------+\n| Updated Successfully OK | Updated Successfully | Match        |\n+-------------------------+----------------------+--------------+\nTimestamp: 4/12/2026, 11:13:04 am\n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 98,
+            "name": "User should see the updated disciplinary action details in the table and verify unchanged fields",
+            "match": {
+              "location": "features\\step_definitions\\disciplinary_action.steps.js:205"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 19000099
+            },
+            "embeddings": [
+              {
+                "data": "\n=== Disciplinary Update Verification Report ===\n+--------------------------------+---------------------------+---------------------------+--------------+\n| Field Checked                  | Expected Value            | Table Value               | Status       |\n+--------------------------------+---------------------------+---------------------------+--------------+\n| Action Taken On Date (Updated) | 04-Dec-2026               | 04-Dec-2026               | Match        |\n| Issue (Unchanged)              | Tested Automation Testing | Tested Automation Testing | Match        |\n| Action Taken (Unchanged)       | Automation Tester         | Automation Tester         | Match        |\n+--------------------------------+---------------------------+---------------------------+--------------+\nTimestamp: 4/12/2026, 11:13:04 am\n",
+                "mime_type": "text/plain"
+              }
+            ]
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 25337200
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@disciplinary_action",
+            "line": 1
+          },
+          {
+            "name": "@UpdateValidation-Action",
+            "line": 82
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "employee-disciplinary-action-module-automation",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Employee Disciplinary Action Module Automation",
+    "tags": [
+      {
+        "name": "@disciplinary_action",
+        "line": 1
+      }
+    ],
+    "uri": "features\\F1_disciplinary_action.feature"
+  }
+]

@@ -110,7 +110,8 @@ When('User clicks on the Verify link if visible', async function () {
 // Form Options & Verification Steps
 Then('User should see Submit and Skip Verification options and click Skip Verification', async function () {
     const pageInstance = getPageInstance(this);
-    await pageInstance.verifyButtonsAndClickSkipVerification();
+    const identityNumber = String(this.createdAadhaar || this.generatedAadhaar || this.aadhaarNumber || this.createdIdentityNumber || '').trim();
+    await pageInstance.verifyButtonsAndClickSkipVerification(identityNumber);
 });
 
 // ==========================================================================
